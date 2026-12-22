@@ -1,0 +1,16 @@
+# Phase 2: write 50+ questions here. Phrase them the way a normal person would ask,
+# not in the words of the law. Leave `articles` empty when the law has no answer.
+- question: Može li poslodavac zaključiti ugovor o privremenim poslovima sa studentom koji ima 27 godina?
+  date: 2026-12-22
+  articles: ["166a(5)"]
+  answer: Ne po članu 166a. Student ne može biti mlađi od 18 ni stariji od 26 godina.
+
+- question: Moram li se prvo žaliti poslodavcu prije nego što odem na sud zbog neisplaćene plaće?
+  date: 2026-12-22
+  articles: ["114(3)"]
+  answer: Ne. Novčana potraživanja iz radnog odnosa su izuzetak.
+
+- question: Koliki je porez na dohodak u Federaciji?
+  date: 2026-12-22
+  articles: []        # must refuse: not in this law
+  answer: null

@@ -1,0 +1,38 @@
+# Every legal act that shaped Zakon o radu FBiH, oldest first.
+# "in_force" is the first day the act applied.
+- id: "26/16"
+  title: Zakon o radu
+  published: 2016-04-06
+  in_force: 2016-04-14
+  file: 2016.pdf
+  sha256: 0cd05208ace4e45a652b7a6b788a29695a752635b45cb37f1d5fb64d3bbf9ce4
+  url: https://parlamentfbih.gov.ba/dom_naroda/bos/parlament/propisi/usvojeni_p_14_18/Zakon%20o%20radu_bos.pdf
+- id: "89/18"
+  title: Zakon o izmjenama i dopunama Zakona o radu
+  published: 2018-11-09
+  in_force: 2018-11-17
+  file: 2018.pdf
+  sha256: cbc00cf1d30bb9df2b3feadae956420fd32a0085ef309134477519421075c5ea
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2018/Zakon%20o%20izmjenama%20i%20dopunama%20Zakona%20o%20radu_bos.pdf
+- id: "49/21"
+  title: Zakon o mirnom rješavanju radnih sporova   # only ends čl. 150-155
+  published: 2021-06-23
+  in_force: 2021-07-01
+- id: "103/21"
+  title: Zakon o reprezentativnosti sindikata i udruženja poslodavaca   # only ends čl. 122-136
+  published: 2021-12-22
+  in_force: 2021-12-30
+- id: "44/22"
+  title: Zakon o izmjenama Zakona o radu
+  published: 2022-06-08
+  in_force: 2022-06-09
+  file: 2022.pdf
+  sha256: f892b5166ba7ac5e9be4d83114dbbbf4e6e14434244455a69eaf8b0814d92150
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2022/Zakon-izmjene-Zakon-rad-bos.pdf
+- id: "39/24"
+  title: Zakon o dopunama Zakona o radu
+  published: 2024-05-29
+  in_force: 2024-06-06
+  file: 2024.pdf
+  sha256: 879bfd6151492a444af869149d57a670cbea71ac5ef2e828085eec74d7f8d230
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2024/B%20-%20Zakon_rad%20-objava.pdf

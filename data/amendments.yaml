@@ -1,0 +1,69 @@
+# What each amending act does to the law, one operation per change.
+# "by" is the article of the amending act. Text is copied from the official PDF
+# (tests/test_amendments.py checks that it really appears there).
+#
+# Operations:
+#   replace_text   swap a phrase inside one stav
+#   append_text    add a sentence to the end of one stav
+#   set_paragraph  replace or add a whole stav
+#   set_point      replace one point (a., b., 53. ...)
+#   insert_point   add a numbered point and shift the later ones up by one
+#   set_article    take a whole article from the amending PDF
+#   end            the article stops applying
+#   note           attach a warning to an article without changing its text
+
+- source: "26/16"
+  date: 2016-06-30
+  changes:
+    - {op: end, by: "175-176", articles: "163-165"}
+
+- source: "89/18"
+  changes:
+    - {op: replace_text, by: "1", article: "19", paragraph: 3, old: "najpovoljnije pravo.", new: "najpovoljnije pravo, osim ako to ovim zakonom nije izričito zabranjeno.", check: "osim ako to ovim zakonom nije izričito zabranjeno."}
+    - {op: set_article, by: "2", article: "20a", after: "20"}
+    - {op: replace_text, by: "3", article: "28", old: "u roku od 15 dana od dana zaključivanja ugovora o radu, odnosno početka rada", new: "odmah na početku rada"}
+    # The act quotes "(u daljnjem tekstu: Federacije)", but the 2016 law says
+    # "(u daljem tekstu: Federacija)". We delete what the law really contains.
+    - {op: replace_text, by: "4", article: "42", paragraph: 4, old: "Federacije Bosne i Hercegovine (u daljem tekstu: Federacija)", new: "Federacije", check: "Bosne i Hercegovine (u daljnjem tekstu: Federacije)"}
+    - {op: append_text, by: "5", article: "47", paragraph: 1, text: "Izuzetno godišnji odmor može da traje i duže od 30 radnih dana, ukoliko je to uređeno kolektivnim ugovorom, a prema prirodi posla i uvjetima rada."}
+    - op: set_paragraph
+      by: "6"
+      article: "75"
+      paragraph: 2
+      text: "Plaća za obavljeni rad i vrijeme provedeno na radu sastoji se od:"
+      points:
+        a: "osnovne plaće;"
+        b: "dijela plaće za radni učinak ukoliko je isti ostvaren i"
+        c: "uvećane plaće iz člana 76. ovog zakona."
+    - {op: set_paragraph, by: "6", article: "75", paragraph: 4, text: "Radni učinak definiše poslodavac u skladu sa općim propisima, kolektivnim ugovorom ili pravilnikom o radu."}
+    - {op: set_paragraph, by: "7", article: "78", paragraph: 1, text: "Vlada Federacije utvrđuje najnižu plaću nakon konsultacija sa Ekonomsko-socijalnim vijećem."}
+    - {op: set_paragraph, by: "7", article: "78", paragraph: 3, text: "Vlada Federacije će na prijedlog Federalnog ministarstva finansija u saradnji sa Federalnim zavodom za programiranje razvoja, a uz prethodne konsultacije sa Ekonomsko-socijalnim vijećem, donijeti propis kojim će propisati metodologiju izračuna i usklađivanja najniže plaće iz stava (1) ovog člana."}
+    - {op: set_point, by: "8", article: "94", point: c, text: "kad radnik navrši 65 godina života i 15 godina staža osiguranja (u skladu sa propisima o penzijskom i invalidskom osiguranju), ako se poslodavac i radnik drugačije ne dogovore;"}
+    - {op: set_point, by: "8", article: "94", point: d, text: "kad radnik navrši 40 godina staža osiguranja (u skladu sa propisima o penzijskom i invalidskom osiguranju), bez obzira na godine života, ako se poslodavac i radnik drugačije ne dogovore;"}
+    - {op: replace_text, by: "9", article: "114", paragraph: 1, old: "odnosa može u roku", new: "odnosa dužan je u roku", check: "dužan je"}
+    - {op: replace_text, by: "9", article: "114", paragraph: 3, old: "osim u slučaju zahtjeva radnika za naknadu štete ili drugo novčano potraživanje iz radnog odnosa", new: "osim u slučaju otkaza ugovora o radu u skladu sa ovim zakonom"}
+    - {op: note, by: "9", article: "114", text: "Ustavni sud FBiH je presudom U-16/18 od 26.02.2020. (Sl. novine FBiH 23/20) utvrdio da izmjena st. 1. i 3. ovog člana nije u skladu s Ustavom FBiH. Prvobitni tekst vraćen je izmjenama 44/22."}
+    - {op: replace_text, by: "10", article: "138", paragraph: 1, old: "zaključuju reprezentativno", new: "zaključuju Vlada Federacije reprezentativno", check: "Vlada Federacije"}
+    - {op: replace_text, by: "10", article: "138", paragraph: 4, old: "i poslodavac.", new: "i poslodavac, a gdje se kao vlasnik pojavljuje Federacija, kanton, grad ili općina, potrebno je prethodno pribaviti njihovu saglasnost.", check: "a gdje se kao vlasnik pojavljuje Federacija, kanton, grad ili općina, potrebno je prethodno pribaviti njihovu saglasnost."}
+    - {op: set_article, by: "11", article: "138a", after: "138"}
+    - {op: set_article, by: "12", article: "168"}
+    - {op: insert_point, by: "13", article: "171", paragraph: 1, point: "53", text: "iz neopravdanih razloga ne isplati plaću u roku utvrđenom u članu 79. stav (1) ovog zakona, sa svim pripadajućim doprinosima,"}
+    - {op: end, by: "14", articles: "172"}
+
+- source: "49/21"
+  changes:
+    - {op: end, by: "32", articles: "150-155"}
+
+- source: "103/21"
+  changes:
+    - {op: end, by: "34", articles: "122-136"}
+
+- source: "44/22"
+  changes:
+    - {op: replace_text, by: "1", article: "114", paragraph: 1, old: "dužan je", new: "može"}
+    - {op: replace_text, by: "1", article: "114", paragraph: 3, old: "osim u slučaju otkaza ugovora o radu u skladu sa ovim zakonom", new: "osim u slučaju zahtjeva radnika za naknadu štete ili drugo novčano potraživanje iz radnog odnosa"}
+
+- source: "39/24"
+  changes:
+    - {op: set_article, by: "1", article: "166a", after: "166"}
+    - {op: insert_point, by: "2", article: "171", paragraph: 1, point: "72", text: "postupi suprotno odredbi člana 166a. ovog zakona,"}
