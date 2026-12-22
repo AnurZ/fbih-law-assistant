@@ -1,5 +1,6 @@
 """Talk to a language model. Every provider returns a parsed JSON object."""
 import json
+import time
 
 import httpx
 
@@ -22,10 +23,14 @@ SCHEMA = {
 
 
 def _post(url: str, headers: dict, body: dict) -> dict:
-    try:
-        response = httpx.post(url, headers=headers, json=body, timeout=60)
-    except httpx.HTTPError as e:
-        raise LLMError(f"no connection to the model ({type(e).__name__})") from e
+    for wait in (1, 3, None):       # free models are often overloaded for a moment
+        try:
+            response = httpx.post(url, headers=headers, json=body, timeout=60)
+        except httpx.HTTPError as e:
+            raise LLMError(f"no connection to the model ({type(e).__name__})") from e
+        if response.status_code not in (500, 502, 503, 504) or wait is None:
+            break
+        time.sleep(wait)
     if response.status_code == 429:
         raise LLMError("the model's request limit is used up, try again later")
     if response.status_code >= 400:

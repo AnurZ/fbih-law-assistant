@@ -92,6 +92,27 @@ def test_broken_model_replies_are_errors(text):
         _parse(lambda: text)
 
 
+@pytest.mark.parametrize("statuses, works", [([503, 200], True), ([503, 503, 503], False), ([429], False)])
+def test_overloaded_model_is_asked_again(monkeypatch, statuses, works):
+    left = list(statuses)
+
+    class Response:
+        def __init__(self):
+            self.status_code = left.pop(0)
+
+        def json(self):
+            return {"ok": True}
+
+    monkeypatch.setattr(llm_module.httpx, "post", lambda *a, **kw: Response())
+    monkeypatch.setattr(llm_module.time, "sleep", lambda s: None)
+    if works:
+        assert llm_module._post("u", {}, {}) == {"ok": True}
+    else:
+        with pytest.raises(LLMError):
+            llm_module._post("u", {}, {})
+    assert left == []
+
+
 def test_gemini_request_and_reply(monkeypatch):
     sent = {}
 

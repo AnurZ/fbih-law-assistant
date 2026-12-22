@@ -16,7 +16,7 @@ def _load_env_file(path: Path = ROOT / ".env") -> None:
 
 _load_env_file()
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://law:law@localhost:5433/law")
+DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://law:law@127.0.0.1:5433/law")
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")

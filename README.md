@@ -41,8 +41,15 @@ Full report: [evaluation/results.md](evaluation/results.md). What I learned from
 The questions were written after reading the law, and the methods were compared on the
 same questions, so expect lower numbers with real users.
 
-The full answers have not been measured yet. That needs a model key:
-`python -m zakonrag.evaluate answers`.
+Full answers with Gemini Flash-Lite, all 70 questions:
+
+| Check | Result |
+|---|---|
+| Real questions answered with a right citation | **53 of 57** |
+| Off-topic questions refused | **13 of 13** |
+
+The four misses were refusals, not wrong answers. [evaluation/answer-results.md](evaluation/answer-results.md)
+explains each one, and two answers that were right but weak.
 
 ## How it works
 
