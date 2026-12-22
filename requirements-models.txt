@@ -1,0 +1,2 @@
+# The search models. Large: PyTorch plus about 4.5 GB of model files on first use.
+sentence-transformers>=5.0
