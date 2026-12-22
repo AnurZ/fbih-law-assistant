@@ -1,0 +1,30 @@
+# The laws the app knows. The id is used in citations: "ZR 38(1)" is Zakon o radu, član 38. stav 1.
+#
+#   titles   where article titles are printed:
+#              above     on the line above "Član N."
+#              brackets  "(Title)" on the line below it
+#              group     a heading above the first article of a group, shared by the group
+#              none      no titles
+#   area     FBiH laws don't apply in Republika Srpska or Brčko; BiH laws apply everywhere
+- {id: ZR,  name: Zakon o radu FBiH, topic: rad, area: FBiH, titles: above}
+- {id: ZNR, name: Zakon o zaštiti na radu FBiH, topic: rad, area: FBiH, titles: brackets}
+- {id: ZS,  name: Zakon o štrajku FBiH, topic: rad, area: FBiH, titles: none, unnumbered: true}
+- {id: MRS, name: Zakon o mirnom rješavanju radnih sporova FBiH, topic: rad, area: FBiH, titles: brackets}
+- {id: REP, name: Zakon o reprezentativnosti sindikata i udruženja poslodavaca FBiH, topic: rad, area: FBiH, titles: brackets}
+- {id: PIO, name: Zakon o penzijskom i invalidskom osiguranju FBiH, topic: penzije, area: FBiH, titles: brackets}
+# The published text has one typo, "4)" without the first bracket.
+- {id: PZ,  name: Porodični zakon FBiH, topic: porodica, area: FBiH, titles: group, words: {"\n4) O": "\n(4) O"}}
+- id: ZZP
+  name: Zakon o zaštiti potrošača BiH
+  topic: potrošači
+  area: BiH
+  titles: group
+  # The gazette is from 2006 and uses an old font code: "za{tita potro{a~a".
+  letters: {"~": "č", "^": "Č", "{": "š", "[": "Š", "`": "ž", "@": "Ž", "|": "đ", "\\": "Đ", "}": "ć", "]": "Ć"}
+  # Words the PDF splits with a space or a hyphen.
+  words: {"or gan": organ, "da tum": datum, "ra dio": radio, "au tom ata": automata, "au dio": audio, "pe riod": period,
+          "in stru ment": instrument, "va luta": valuta, "stu pa": stupa, "Om buds men": Ombudsmen, "ro ce dure": rocedure,
+          "ovla štenje": ovlaštenje, "trans port": transport, "tele fax": telefax, "pro gram": program, "prin cipe": principe, "neograni -\nčenim": neograničenim, "sta -\ntus": status, "propi -\nsane": propisane, "c )": "c)"}
+  # It also prints page headers between articles, and all three official languages in a row.
+  skip: '^(Godina X|Utorak, 4\.|Broj/Broj|25 Godina|ISSN|Broj 25 - Strana|.*S L U Ž B E N I)'
+  stop: '^Članak 1\.$'

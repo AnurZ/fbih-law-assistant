@@ -1,0 +1,4 @@
+- source: "88/15"
+  changes:
+    - {op: set_article, by: "1", article: "52a", after: "52", text: "Ugovori o kreditu iz člana 52. ovog zakona ne smiju sadržavati odredbu o indeksiranoj valutnoj klauzuli u stranoj valuti, osim u eurima."}
+    - {op: insert_point, by: "2", article: "127", paragraph: 1, point: n, text: "zaključi s potrošačem ugovor o kreditu koji sadrži odredbu o indeksiranoj valutnoj klauzuli u stranoj valuti, osim u eurima (član 52a. ovog zakona);"}

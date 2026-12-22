@@ -1,0 +1,7 @@
+- id: "35/05, 41/05, 31/14, 32/19"
+  title: Porodični zakon, consolidated text   # the only law here taken from a consolidated text; changes before 2019 are not tracked
+  in_force: 2016-04-14
+  older: true
+  url: https://fuzip.gov.ba/wp-content/uploads/2022/09/Porodicni_zakon_fbih_sl_novine_fbih_br_35_05_32_19.pdf
+  file: 2019.pdf
+  sha256: fef4d0d60060801418d5363d2347fba42c3926774c00f55fb0d7fc63e2dd16fb

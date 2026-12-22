@@ -1,0 +1,7 @@
+- id: "14/00"
+  title: Zakon o štrajku   # in force since 2000, before the first day the app covers
+  in_force: 2016-04-14
+  older: true
+  url: https://fuzip.gov.ba/wp-content/uploads/2022/10/Zakon_o_strajku_sl_novine_fbih_br_14_00-2.pdf
+  file: 2000.pdf
+  sha256: 4b36f54473459de67550d03391d6d8d24f5bdf1c3fa0ea3f17120c5e540e3db4

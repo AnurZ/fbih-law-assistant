@@ -1,0 +1,55 @@
+- source: "90/21"
+  changes:
+    - {op: replace_text, by: "1", article: "44", paragraph: 5, old: "0,5 bodova", new: "1 bodova", check: "0,5“, „0,041666“ i „0,001388“, zamjenjuju se brojevima: „1“, „0,083332“ i „0,002777"}
+    - {op: replace_text, by: "1", article: "44", paragraph: 5, old: "0,041666", new: "0,083332"}
+    - {op: replace_text, by: "1", article: "44", paragraph: 5, old: "0,001388", new: "0,002777"}
+    - {op: set_paragraph, by: "2", article: "144", text: "Osiguraniku koji ima navršenih 40 godina penzijskog staža starosna granica za ostvarivanje prava na starosnu penziju iz člana 40. Zakona snižava se za ukupni priznati posebni staž u dvostrukom trajanju a ne više od 58 godina života."}
+    # The act deletes "i 144", which leaves "čl. 142., 143. . ovog zakona"; we also fix the leftover dot.
+    - {op: replace_text, by: "3", article: "145", old: "čl. 142., 143. i 144. ovog", new: "čl. 142., 143. ovog", check: "i 144"}
+
+- source: "19/22"
+  changes:
+    - {op: replace_text, by: "1", article: "2", point: k, old: "nosioca osiguranja.", new: "nosioca osiguranja, kao i posebnim zakonom Bosne i Hercegovine, a koje ima prebivalište na teritoriji Federacije Bosne i Hercegovine (u daljnjem tekstu: Federacija).", check: "kao i posebnim zakonom Bosne i Hercegovine, a koje ima prebivalište na teritoriji Federacije Bosne i Hercegovine (u daljnjem tekstu: Federacija)."}
+    - {op: replace_text, by: "2", article: "7", paragraph: 2, old: "Federaciji Bosne i Hercegovine (u daljnjem tekstu: Federacija)", new: "Federaciji", check: "Bosne i Hercegovine (u daljnjem tekstu: Federacija)“ brišu se"}
+    - {op: add_point, by: "3", article: "49", paragraph: 1, point: c, text: "povredom na radu, u smislu ovog zakona, smatra se i povreda lica iz člana 36. ovog zakona, odnosno lica iz člana 17. tačka h) ovog zakona, zadobijena u pripremama za odbranu, odnosno u odbrani BiH u periodu od 18. septembra 1991. godine do 23. decembra 1995. godine."}
+    - {op: replace_text, by: "4", article: "69", point: a, old: "bračni supružnik", new: "bračni supružnik i vanbračni partner", check: "i vanbračni partner"}
+    - {op: set_paragraph, by: "4", article: "69", paragraph: 2, text: "Vanbračni partner iz stava (1) ovog člana, smatra se lice koje je kao takvo definisano Porodičnim zakonom Federacije Bosne i Hercegovine, a koje je svoj status utvrdilo u odgovarajućem sudskom postupku."}
+    - {op: replace_text, by: "5", article: "79", paragraph: 1, times: 2, old: "realnog bruto društvenog proizvoda", new: "bruto domaćeg proizvoda"}
+    - {op: replace_text, by: "5", article: "79", paragraph: 2, old: "po zakonu", new: "u skladu sa ranijim propisima u visini od 2.174,48 KM"}
+    - {op: set_paragraph, by: "6", article: "80", paragraph: 2, text: "Vanredno usklađivanje penzija može se provesti jednom u tekućoj godini ako je stopa rasta realnog bruto domaćeg proizvoda u prethodnoj godini veća od 3% i ako nema akumuliranog deficita budžeta Federacije, a najviše do stope rasta realnog bruto domaćeg proizvoda u prethodnoj godini. Ova mogućnost ne obuhvata najviše penzije sve dok najniži iznos penzije ne doistigne 1/5 (jednu petinu) iznosa najviše penzije ostvarene po zakonu."}
+    - {op: replace_text, by: "7", article: "81", paragraph: 3, old: "bruto društvenog proizvoda", new: "bruto domaćeg proizvoda"}
+    - {op: replace_text, by: "8", article: "82", old: "po međunarodnim ugovorima", new: "po međunarodnim ugovorima i Sporazumom o međusobnim pravima i obavezama u sprovođenju penzijskog i invalidskog osiguranja („Službene novine Federacije BiH“, broj 24/00), zaključenog između nosilaca osiguranja u entitetima Bosne i Hercegovine", check: "i Sporazumom o međusobnim pravima i obavezama u sprovođenju penzijskog i invalidskog osiguranja („Službene novine Federacije BiH“, broj 24/00), zaključenog između nosilaca osiguranja u entitetima Bosne i Hercegovine"}
+    - {op: set_paragraph, by: "8", article: "82", paragraph: 2, text: "Izuzetno, od stava (1) ovog člana, u slučaju da je zbirni iznos srazmjernih penzija ostvarenih u skladu sa Sporazumom iz stava (1) ovog člana manji od najnižeg iznosa penzije iz člana 81. ovog zakona, korisniku starosne, porodične, odnosno invalidske penzije pripada i razlika od zbirnog iznosa srazmjernih penzija do iznosa najniže penzije iz člana 81. ovog zakona. Pravo na isplatu razlike penzije do iznosa najniže penzije iz člana 81. ovog zakona, korisnik srazmjerne penzije ostvaruje od momenta podnošenja zahtjeva za ostvarivanje ovog prava, a u skladu sa stavom (3) ovog člana."}
+    - {op: set_paragraph, by: "8", article: "82", paragraph: 3, text: "Postupak i potrebnu dokumentaciju za ostvarivanje prava na razliku do iznosa najniže penzije iz stava (2) ovog člana uredit će nosilac osiguranja svojim aktom."}
+    - {op: replace_text, by: "9", article: "116", old: "za period trajanja osiguranja.", new: "za period trajanja osiguranja, a najduže do navršenja 40 godina staža osiguranja, odnosno 65 godina života.", check: "a najduže do navršenja 40 godina staža osiguranja, odnosno 65 godina života."}
+    - {op: set_paragraph, by: "9", article: "116", paragraph: 2, text: "Korisniku porodične penzije koji u skladu sa ovim zakonom stekne status osiguranika u obaveznom osiguranju, izuzev osiguranika iz člana 12. tač. c), d), e) i f) ovog zakona, isplata penzije se obustavlja za period trajanja osiguranja."}
+    - {op: note, by: "42/23", article: "116", text: "Ustavni sud FBiH je utvrdio da odredba kojom je ovaj član dopunjen 2022. godine nije u skladu s Ustavom FBiH (Sl. novine FBiH 42/23). Član je brisan izmjenama 47/24."}
+
+- source: "47/24"
+  changes:
+    - {op: set_title, by: "1", article: "89", title: "Odnos prava na porodičnu i invalidsku penziju i obaveznog osiguranja", check: "i invalidsku"}
+    - {op: set_paragraph, by: "1", article: "89", paragraph: 2, text: "Pravo na invalidsku penziju obezbjeđuje se korisniku koji nije u obaveznom osiguranju."}
+    - {op: end, by: "2", articles: "116"}
+
+- source: "19/25"
+  changes:
+    - {op: move_paragraph, by: "1", article: "82", paragraph: 3, to: 4}
+    - {op: set_paragraph, by: "1", article: "82", paragraph: 2, text: "Izuzetno, od stava (1) ovog člana, u slučaju da je zbirni iznos srazmjernih penzija ostvarenih u skladu sa Sporazumom iz stava (1) ovog člana manji od najnižeg iznosa penzije iz člana 81. ovog Zakona, korisniku starosne, porodične, odnosno invalidske penzije, koji ima priznat penzijski staž u trajanju od najmanje 12 mjeseci poslije 30.04.1992. godine u Federaciji BiH i koji ima prebivalište u Federaciji BiH ili Distriktu Brčko Bosne i Hercegovine, odnosno koji ima status povratnika u Republiku Srpsku, pripada i razlika od zbirnog iznosa srazmjernih penzija do iznosa najniže penzije iz člana 81. ovog zakona. Pravo na isplatu razlike penzije do iznosa najniže penzije iz člana 81. ovog Zakona, korisnik srazmjerne penzije ostvaruje od momenta podnošenja zahtjeva za ostvarivanje ovog prava, a u skladu sa stavom (4) ovog člana."}
+    - {op: set_paragraph, by: "1", article: "82", paragraph: 3, text: "Izuzetno od stava (2) ovog člana korisnicima prava koji su ostvarili pravo na srazmjernu penziju u skladu sa Sporazumom iz stava (1) ovog člana, a koji imaju ostvaren poseban staž, ne pripada pravo na razliku penzije, izuzev ukoliko se radi o posebnom stažu iz člana 36. ovog Zakona."}
+
+- source: "6/26"
+  changes:
+    - {op: set_paragraph, by: "1", article: "67", paragraph: 4, text: "Osnov za novčanu naknadu za fizičku onesposobljenost je najniži iznos penzije isplaćen u decembru 2024. godine u Federaciji, usklađene za sva pripadajuća povećanja na dan ostvarivanja prava, a dalje se usklađuje u skladu sa članom 79. ovog zakona."}
+    - {op: replace_text, by: "2", article: "74", paragraph: 1, old: "najniže penzije u Federaciji iz prethodne godine, određene u skladu sa ovim zakonom.", new: "najniže penzije isplaćene u decembru 2024. godine u Federaciji, usklađene za sva pripadajuća povećanja na dan ostvarivanja prava, a dalje se usklađuje u skladu sa članom 79. ovog zakona."}
+    - {op: replace_text, by: "3", article: "78", paragraph: 1, old: "usklađuje se 15. aprila svake godine, počev od 01.01.2019. godine", new: "usklađuje se 1. januara svake godine, počev od 01.01.2026. godine"}
+    - {op: set_article, by: "4", article: "79"}
+    - {op: end, by: "5", articles: "80"}
+    - {op: set_article, by: "6", article: "81"}
+    - {op: set_article, by: "7", article: "82"}
+    - {op: set_paragraph, by: "8", article: "114", paragraph: 4, text: "Izuzetno od člana 125. stav (1) ovog zakona, nosilac osiguranja može isključivo za isplatu penzija i drugih primanja iz penzijskog osiguranja korisnicima u inostranstvu koristiti račun u poslovnoj banci u Bosni i Hercegovini, otvoren uz saglasnost Federalnog ministarstva finansija-Federalnog ministarstva financija."}
+    - {op: set_article, by: "9", article: "124"}
+    - {op: set_article, by: "10", article: "125"}
+    - {op: set_paragraph, by: "11", article: "130", paragraph: 3, text: "Sredstva za finansiranje rashoda iz člana 125. ovog zakona utvrđuju se finansijskim zahtjevom i finansijskim planom nosioca osiguranja koji čini sastavni dio budžeta Federacije, na razdjelu i glavi nosioca osiguranja u okviru budžeta Federacije."}
+    - {op: delete_paragraph, by: "11", article: "130", paragraph: 5}
+    - {op: delete_paragraph, by: "11", article: "130", paragraph: 4}
+    - {op: set_paragraph, by: "12", article: "147", paragraph: 1, text: "U slučaju smrti korisnika penzije kome je penzija isplaćivana u Federaciji ili Brčko Distriktu Bosne i Hercegovine, fizičkoj osobi koja izmiri troškove sahrane pripada naknada pogrebnih troškova u visini prosječne penzije isplaćene u mjesecu prije smrti korisnika penzije."}

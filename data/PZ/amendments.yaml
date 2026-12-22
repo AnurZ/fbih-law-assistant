@@ -1,0 +1,3 @@
+- source: "35/05, 41/05, 31/14, 32/19"
+  changes:
+    - {op: note, by: "32/19", article: "258", text: "Stav 2. je prestao da važi na osnovu presude Ustavnog suda FBiH U-22/16 od 06.03.2019. (Sl. novine FBiH 32/19). Tekst koji je važio prije toga nije u ovoj bazi."}

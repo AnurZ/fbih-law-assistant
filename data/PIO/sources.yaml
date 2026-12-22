@@ -1,0 +1,42 @@
+- id: "13/18"
+  title: Zakon o penzijskom i invalidskom osiguranju
+  published: 2018-02-21
+  in_force: 2018-03-01
+  url: https://parlamentfbih.gov.ba/dom_naroda/v2/userfiles/file/Usvojeni%20materijali_2018/Zakon%20o%20pio_bos.pdf
+  file: 2018.pdf
+  sha256: 43b601c63ac8a80787031fe8a6946c669fdfa3bb0e633bc89614255b6fba287b
+- id: "90/21"
+  title: Zakon o izmjenama Zakona o PIO
+  published: 2021-11-10
+  in_force: 2021-11-18
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2021/Zakon-izm-%20PIO_bos.pdf
+  file: 2021.pdf
+  sha256: 067f7497de9a4224a5ef07591d827cc49c06dcd3cebc3f957c46a5a0d2087345
+- id: "19/22"
+  title: Zakon o izmjenama i dopunama Zakona o PIO
+  published: 2022-03-11
+  in_force: 2022-03-19
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2022/Zakon-izm-dop_%20PIO_%20bos.pdf
+  file: 2022.pdf
+  sha256: 318032b55cc6346250f4d93c1a331d1a817d4f97fda7df2f5a2eb57765ffe4f4
+- id: "47/24"
+  title: Zakon o izmjeni i dopuni Zakona o PIO
+  published: 2024-06-21
+  in_force: 2024-06-29
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2024/B%20-%20Zakon%20PIO.pdf
+  file: 2024.pdf
+  sha256: 53826e10ed5247c7dc9ca8da0010d07d5a759df851f50ff249a4eda9ea1e8939
+- id: "19/25"
+  title: Zakon o izmjenama Zakona o PIO
+  published: 2025-03-14
+  in_force: 2025-03-22
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2025/2577-24-B-ZAKON_izmjenama_Zakona_PIO.pdf
+  file: 2025.pdf
+  sha256: bdae8a3cd16fba6dad0adbab95a125ad4dc5990cb956e3279ce6a5969783cfd5
+- id: "6/26"
+  title: Zakon o izmjenama i dopuni Zakona o PIO   # published 24.01.2026, but applies from 01.01.2026 (čl. 13)
+  published: 2026-01-24
+  in_force: 2026-01-01
+  url: https://parlamentfbih.gov.ba/v2/userfiles/file/Usvojeni%20materijali_2026/Zakon%20o%20izmjenama%20i%20dopuni%20Zakona%20PIO%202025%20BOSANSKI.pdf
+  file: 2026.pdf
+  sha256: f0fe104394bda15f3772822a4ae96fc38cf5c35bed846245b6ffb97b47b6e84d

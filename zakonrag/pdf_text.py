@@ -5,10 +5,14 @@ from pathlib import Path
 import pypdfium2
 
 
-def read_lines(path: Path) -> list[str]:
+def read_lines(path: Path, repairs: dict[str, str] | None = None) -> list[str]:
+    """`repairs` fixes PDFs with an old or broken font, for example "potro{a~" -> "potrošač"."""
     lines = []
     for page in pypdfium2.PdfDocument(path):
-        text = page.get_textpage().get_text_range()
+        text = page.get_textpage().get_text_range().replace("\r\n", "\n")
+        text = text.replace("\ufffe", "-").replace("\uf02d", "- ")     # PDF codes for a hyphen and a dash
+        for wrong, right in (repairs or {}).items():
+            text = text.replace(wrong, right)
         lines += [re.sub(r"\s+", " ", line).strip() for line in text.splitlines()]
     # Drop empty lines and page numbers.
     return [line for line in lines if line and not re.fullmatch(r"\d{1,3}", line)]

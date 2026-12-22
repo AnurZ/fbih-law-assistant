@@ -1,0 +1,14 @@
+- id: "25/06"
+  title: Zakon o zaštiti potrošača u Bosni i Hercegovini
+  published: 2006-04-04
+  in_force: 2006-04-12
+  url: https://mp.ks.gov.ba/sites/mp.ks.gov.ba/files/2024-09/zakon_o_zastiti_potrosaca_u_bosni_i_hercegovini.pdf
+  file: 2006.pdf
+  sha256: d501c6ad7017677f748f048294a929ba873283e41d087ea31b495c868f47c022
+- id: "88/15"
+  title: Zakon o dopunama Zakona o zaštiti potrošača u Bosni i Hercegovini
+  published: 2015-11-17
+  in_force: 2015-11-25
+  url: https://mp.ks.gov.ba/sites/mp.ks.gov.ba/files/2024-09/88-15.pdf
+  file: 2015.pdf
+  sha256: 4925bcdc33555c7a345928aa91a117e4cdaa7fcace812e58a56507dcab1400cb
