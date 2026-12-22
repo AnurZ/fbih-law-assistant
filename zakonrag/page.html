@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitaj Zakon o radu FBiH</title>
+<style>
+:root { color-scheme:light dark; --ink:#1b2430; --soft:#5b6675; --line:#d9dee5; --paper:#fff; --bg:#f3f5f7; --accent:#14532d; --warn:#7a4b00; --warnbg:#fff6e0; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#e8ecf1; --soft:#a3aebb; --line:#333d49; --paper:#1a212a; --bg:#11161c; --accent:#86d9a5; --warn:#f3cf85; --warnbg:#332a14; }
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,"Segoe UI",sans-serif }
+main { max-width:720px; margin:0 auto; padding:40px 20px 64px }
+h1 { font-size:30px; line-height:1.2; margin:0 0 6px }
+p { margin:0 0 12px }
+.soft { color:var(--soft); font-size:15px }
+form { margin:24px 0 12px }
+label { display:block; font-weight:600; margin-bottom:6px }
+textarea, input { font:inherit; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px }
+textarea { width:100%; min-height:84px; resize:vertical }
+.row { display:flex; gap:16px; align-items:end; margin-top:14px; flex-wrap:wrap }
+button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:none; color:inherit; padding:8px 12px }
+button.main { background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600; padding:10px 22px; margin-left:auto }
+button:disabled { opacity:.55; cursor:default }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+#examples { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px }
+#examples button { font-size:15px; text-align:left }
+.answer { font-size:20px; line-height:1.5; margin:0 0 20px }
+.law { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:12px }
+.law h3 { margin:0 0 2px; font-size:17px }
+.law pre { font:inherit; white-space:pre-wrap; margin:10px 0 0 }
+.note { background:var(--warnbg); color:var(--warn); border-radius:6px; padding:10px 12px; margin-top:12px; font-size:15px }
+h2 { font-size:18px; margin:24px 0 10px }
+summary { cursor:pointer; margin:20px 0 12px }
+footer { border-top:1px solid var(--line); margin-top:40px; padding-top:16px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pitaj Zakon o radu FBiH</h1>
+  <p class="soft">Odgovor uvijek navodi tačan član, onako kako je važio na dan koji izabereš.</p>
+
+  <form id="form">
+    <label for="question">Tvoje pitanje</label>
+    <textarea id="question" maxlength="500" required minlength="3"></textarea>
+    <div class="row">
+      <div>
+        <label for="day">Zakon na dan</label>
+        <input type="date" id="day" min="2016-04-14" required>
+      </div>
+      <button class="main" id="send">Pitaj</button>
+    </div>
+  </form>
+  <div id="examples" aria-label="Primjeri pitanja"></div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer class="soft">Ovo nije pravni savjet. Tekst zakona je iz dokumenata Parlamenta FBiH i sadrži izmjene do Sl. novina FBiH 39/24. Za važne odluke pitaj advokata ili sindikat.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const now = new Date();
+const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("day").value = today;
+
+for (const [text, day] of [
+  ["Koliko najduže može trajati probni rad?", today],
+  ["Može li me šef otpustiti samo usmeno?", today],
+  ["Mogu li odmah na sud zbog neisplaćene plate?", "2020-05-01"],
+]) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = day === today ? text : `${text} (${show(day)})`;
+  b.onclick = () => { $("question").value = text; $("day").value = day; $("form").requestSubmit(); };
+  $("examples").append(b);
+}
+
+function show(iso) { const [y, m, d] = iso.split("-"); return `${+d}.${+m}.${y}.`; }
+
+// valid_to is the first day the text no longer applies; people expect the last day it did.
+function dayBefore(iso) { return new Date(Date.parse(iso) - 86400000).toISOString().slice(0, 10); }
+
+// Everything is added as text, never as HTML, so nothing in an answer can run as code.
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+
+function addLaw(parent, h) {
+  const box = add(parent, "article", "", "law");
+  const m = h.ref.match(/^(\w+)(?:\((\d+)\))?(?: t\. (\d+))?$/);
+  add(box, "h3", `Član ${m[1]}.` + (m[2] ? ` stav ${m[2]}.` : "") + (m[3] ? ` tačka ${m[3]}.` : "") + (h.title ? ` ${h.title}` : ""));
+  add(box, "div", `Važi od ${show(h.valid_from)}` + (h.valid_to ? ` do ${show(dayBefore(h.valid_to))}` : "") + `, Sl. novine FBiH ${h.source}`, "soft");
+  add(box, "pre", h.text);
+  if (h.note) add(box, "div", h.note, "note");
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const out = $("result");
+  $("send").disabled = true;
+  out.replaceChildren();
+  add(out, "p", "Tražim u zakonu…", "soft");
+  try {
+    const r = await fetch("/api/ask", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: $("question").value, day: $("day").value}),
+    });
+    if (!r.ok) throw new Error();
+    const a = await r.json();
+    out.replaceChildren();
+    if (a.status === "sources_only" || a.status === "rejected") {
+      add(out, "h2", "Najbliže odredbe zakona");
+      add(out, "p", a.problem ? "Nisam dobio pouzdan odgovor od modela, pa prikazujem samo tekst zakona." : "Model za odgovore nije podešen, pa prikazujem samo tekst zakona.", "soft");
+      a.related.slice(0, 3).forEach(h => addLaw(out, h));
+    } else {
+      add(out, "p", a.text, "answer");
+      a.citations.forEach(h => addLaw(out, h));
+      if (a.related.length) {
+        const more = add(out, "details");
+        add(more, "summary", "Druge slične odredbe");
+        a.related.forEach(h => addLaw(more, h));
+      }
+    }
+  } catch {
+    out.replaceChildren();
+    add(out, "p", "Nešto nije uspjelo. Provjeri da li server radi, pa pokušaj ponovo.", "note");
+  }
+  $("send").disabled = false;
+};
+</script>
+</body>
+</html>
