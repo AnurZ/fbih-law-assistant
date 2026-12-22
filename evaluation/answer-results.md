@@ -1,6 +1,6 @@
 # Answer results
 
-All 70 questions, asked through the running app on 22.12.2026 with gemini-3.5-flash-lite.
+The first 70 questions, when the app only had the Labour Law, asked through the running app on 22.12.2026 with gemini-3.5-flash-lite.
 
 | Check | Result |
 |---|---|

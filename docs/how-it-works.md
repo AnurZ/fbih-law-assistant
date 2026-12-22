@@ -20,6 +20,9 @@ language model answer from that text instead of from memory.
 The PDF is just lines of text. The parser finds the lines "Član N.", and inside each
 article looks for "(1)", "(2)" and "a.", "b.".
 
+Each law has its own folder in `data/`, and `data/laws.yaml` says how its PDF is laid out,
+for example where the titles are printed. Adding a law means a new folder and a new entry there.
+
 - **Why not split every 500 characters, like most tutorials?** A legal rule lives in one
   stav. Splitting in the middle can separate a rule from its exception, and then you
   can't cite it exactly either.
@@ -27,22 +30,24 @@ article looks for "(1)", "(2)" and "a.", "b.".
   like the end of the previous article. See `split_heading`.
 - **Another trap:** a wrapped line can start with "157. stav 1.)" and look like list item
   157. `next_label` only accepts the number that should come next.
+- **The oldest PDF:** the 2006 consumer law uses a font from before Unicode, so "potrošač" comes
+  out as "potro{a~". `laws.yaml` lists which sign stands for which letter.
 
 ## 2. Versions: `amendments.yaml`, `versions.py`
 
 Every article has a list of versions with `valid_from` and `valid_to`. `valid_to` is the
 first day the version no longer applies, so two versions never overlap.
-`replace_once` stops the build if the text to change isn't there exactly once. That
+`replace_exactly` stops the build if the text to change isn't there exactly as often as expected. That
 check found a mistake in the 2018 act itself.
 
-Try: `python -m zakonrag.show 114 2020-05-01`, then without the date.
+Try: `python -m zakonrag.show ZR 114 2020-05-01`, then without the date.
 
 ## 3. Pieces and the database: `chunks.py`, `index.py`
 
-One piece is one stav. The title is added to what the models read, because "ne može
+One piece is one stav. The name of the law and the title are added to what the models read, because "ne može
 trajati duže od šest mjeseci" means little without "Probni rad". Articles added by later
 acts have no title, so their first stav is used instead. The 73 fines in
-Article 171 are split, because one vector can't describe 73 subjects.
+Article 171 of the Labour Law are split, because one vector can't describe 73 subjects.
 
 An **embedding** is a list of 1,024 numbers that describes what a text means. Texts with
 similar meaning get similar numbers. The vectors are stored in Postgres with pgvector.
@@ -72,7 +77,8 @@ citations are checked against the provisions we gave it, and the law text on the
 comes from the database, never from the model.
 
 Why is Republika Srpska handled by a rule in the code? Because the prompt already said to refuse,
-and a small test model answered anyway. A prompt is a request; code is a guarantee.
+and a small test model answered anyway. A prompt is a request; code is a guarantee. The rule
+only leaves the state consumer law in the search, because that one applies everywhere.
 
 What this does **not** guarantee: the model can cite the right article and still explain
 it badly. That's why the text of the law is always shown.
@@ -92,6 +98,7 @@ it badly. That's why the text of the law is always shown.
 3. What happens when the law changes?
 4. How do you know it works? What are the weak spots of your test set?
 5. Why is there no vector index? (See the comment in `index.py`.)
-6. What would you change for 1,000 laws instead of one?
+6. What got harder when the project grew from one law to eight?
+7. What would you change for 1,000 laws?
 
 Try to answer each one out loud before looking at the code.

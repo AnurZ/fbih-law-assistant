@@ -1,319 +1,319 @@
 # Test questions, phrased the way people ask and not in the words of the law.
 #   date      the law is read as it stood on this day
-#   articles  provisions that answer the question: "38(1)" is član 38. stav 1.
+#   articles  provisions that answer the question: "ZR 38(1)" is Zakon o radu, član 38. stav 1.
 #             Finding any one of them counts. Empty = the assistant must refuse.
 #   split     "dev" is used to choose the refusal threshold, "test" only to report it
 # Written after reading the law, so real users will probably be harder to answer.
 
 - question: "Koliko najduže može trajati probni rad?"
   date: 2026-12-22
-  articles: ["21(2)"]
+  articles: ["ZR 21(2)"]
   answer: "Najduže šest mjeseci."
   split: dev
 
 - question: "Na probnom sam roku i hoću da odem ranije. Koliko dana moram najaviti?"
   date: 2026-12-22
-  articles: ["21(3)"]
+  articles: ["ZR 21(3)"]
   answer: "Sedam dana."
   split: test
 
 - question: "Šef me tjera da ostajem duže svaki dan. Koliko sati sedmično smije tražiti?"
   date: 2026-12-22
-  articles: ["38(1)"]
+  articles: ["ZR 38(1)"]
   answer: "Najviše osam sati prekovremeno sedmično, i to samo u slučajevima neophodne potrebe."
   split: dev
 
 - question: "Imam bebu od godinu dana. Mogu li me natjerati da radim prekovremeno?"
   date: 2026-12-22
-  articles: ["38(3)", "38(4)"]
+  articles: ["ZR 38(3)", "ZR 38(4)"]
   answer: "Ne, majka djeteta do tri godine radi prekovremeno samo uz pisani pristanak."
   split: test
 
 - question: "Koliko dana godišnjeg mi sigurno pripada?"
   date: 2026-12-22
-  articles: ["47(1)"]
+  articles: ["ZR 47(1)"]
   answer: "Najmanje 20 radnih dana."
   split: dev
 
 - question: "Moj sin ima 17 godina i radi. Koliko dana godišnjeg ima?"
   date: 2026-12-22
-  articles: ["47(2)"]
+  articles: ["ZR 47(2)"]
   answer: "Najmanje 24 radna dana."
   split: test
 
 - question: "Tek sam se zaposlio prvi put u životu. Kad stičem pravo na puni godišnji?"
   date: 2026-12-22
-  articles: ["48(1)"]
+  articles: ["ZR 48(1)"]
   answer: "Nakon šest mjeseci neprekidnog rada."
   split: dev
 
 - question: "Do kada moram potrošiti ostatak starog godišnjeg?"
   date: 2026-12-22
-  articles: ["50(2)"]
+  articles: ["ZR 50(2)"]
   answer: "Do 30. juna naredne godine."
   split: test
 
 - question: "Može li mi firma isplatiti godišnji umjesto da ga iskoristim?"
   date: 2026-12-22
-  articles: ["51(2)", "52(4)"]
+  articles: ["ZR 51(2)", "ZR 52(4)"]
   answer: "Ne, osim kad ugovor prestaje, a godišnji nije iskorišten krivicom poslodavca."
   split: dev
 
 - question: "Želim uzeti jedan slobodan dan od godišnjeg kad meni odgovara. Koliko ranije to moram javiti?"
   date: 2026-12-22
-  articles: ["50(4)"]
+  articles: ["ZR 50(4)"]
   answer: "Najmanje tri dana ranije."
   split: test
 
 - question: "Umro mi je djed. Imam li pravo na plaćene slobodne dane?"
   date: 2026-12-22
-  articles: ["53(1)", "53(2)"]
+  articles: ["ZR 53(1)", "ZR 53(2)"]
   answer: "Da, do sedam radnih dana godišnje; djed je član uže obitelji."
   split: dev
 
 - question: "Ženim se, koliko slobodnih dana dobijam?"
   date: 2026-12-22
-  articles: ["53(1)"]
+  articles: ["ZR 53(1)"]
   answer: "Do sedam radnih dana plaćenog odsustva u kalendarskoj godini."
   split: test
 
 - question: "Dajem krv redovno. Dobijam li slobodan dan?"
   date: 2026-12-22
-  articles: ["53(4)"]
+  articles: ["ZR 53(4)"]
   answer: "Da, najmanje jedan plaćen dan za svako darivanje."
   split: dev
 
 - question: "Trebaju mi slobodni dani za Bajram. Je li poslodavac to dužan dati?"
   date: 2026-12-22
-  articles: ["54(3)"]
+  articles: ["ZR 54(3)"]
   answer: "Da, do četiri radna dana godišnje, od toga dva plaćena."
   split: test
 
 - question: "Koliko traje pauza ako radim osam sati?"
   date: 2026-12-22
-  articles: ["44(1)"]
+  articles: ["ZR 44(1)"]
   answer: "Najmanje 30 minuta."
   split: dev
 
 - question: "Računa li se pauza u radno vrijeme?"
   date: 2026-12-22
-  articles: ["44(3)"]
+  articles: ["ZR 44(3)"]
   answer: "Ne."
   split: test
 
 - question: "Završio sam smjenu u 23h, a sutra počinjem u 7h. Je li to dozvoljeno?"
   date: 2026-12-22
-  articles: ["45(1)"]
+  articles: ["ZR 45(1)"]
   answer: "Ne, dnevni odmor je najmanje 12 sati neprekidno."
   split: dev
 
 - question: "Moram li imati barem jedan slobodan dan u sedmici?"
   date: 2026-12-22
-  articles: ["46(1)", "46(3)"]
+  articles: ["ZR 46(1)", "ZR 46(3)"]
   answer: "Da, najmanje 24 sata neprekidno."
   split: test
 
 - question: "Koliko sedmica zaredom mogu raditi noćnu smjenu?"
   date: 2026-12-22
-  articles: ["40(2)"]
+  articles: ["ZR 40(2)"]
   answer: "Najduže jednu sedmicu uzastopno."
   split: dev
 
 - question: "U petom sam mjesecu trudnoće. Od kada me više ne smiju stavljati u noćnu?"
   date: 2026-12-22
-  articles: ["41(5)"]
+  articles: ["ZR 41(5)"]
   answer: "Od šestog mjeseca trudnoće."
   split: test
 
 - question: "Koliko traje porodiljsko?"
   date: 2026-12-22
-  articles: ["62(1)"]
+  articles: ["ZR 62(1)"]
   answer: "Jednu godinu neprekidno."
   split: dev
 
 - question: "Može li tata uzeti porodiljsko umjesto mame?"
   date: 2026-12-22
-  articles: ["62(4)", "62(5)"]
+  articles: ["ZR 62(4)", "ZR 62(5)"]
   answer: "Da, nakon 42 dana od porođaja ako se roditelji dogovore."
   split: test
 
 - question: "Mogu li dobiti otkaz dok sam trudna?"
   date: 2026-12-22
-  articles: ["60(1)"]
+  articles: ["ZR 60(1)"]
   answer: "Ne."
   split: dev
 
 - question: "Na razgovoru za posao su me pitali planiram li djecu i jesam li trudna. Smiju li to?"
   date: 2026-12-22
-  articles: ["60(3)", "29"]
+  articles: ["ZR 60(3)", "ZR 29"]
   answer: "Ne smiju tražiti podatke o trudnoći."
   split: test
 
 - question: "Dojim bebu, a vratila sam se na posao. Imam li pravo na pauze za to?"
   date: 2026-12-22
-  articles: ["65(1)"]
+  articles: ["ZR 65(1)"]
   answer: "Da, dva puta dnevno po sat, do prve godine djeteta."
   split: dev
 
 - question: "Povrijedio sam se na poslu i na bolovanju sam. Mogu li me otpustiti?"
   date: 2026-12-22
-  articles: ["71(1)"]
+  articles: ["ZR 71(1)"]
   answer: "Ne, osim zbog teškog prijestupa ili teške povrede radne obaveze."
   split: test
 
 - question: "U kojem roku moram javiti firmi da sam bolestan?"
   date: 2026-12-22
-  articles: ["72(5)"]
+  articles: ["ZR 72(5)"]
   answer: "Najkasnije u roku od tri dana, pisanim putem."
   split: dev
 
 - question: "Koliko najviše dana smije proći između dvije plate?"
   date: 2026-12-22
-  articles: ["79(1)"]
+  articles: ["ZR 79(1)"]
   answer: "Najviše 30 dana."
   split: test
 
 - question: "Moraju li mi dati platnu listu?"
   date: 2026-12-22
-  articles: ["79(3)"]
+  articles: ["ZR 79(3)"]
   answer: "Da, pisani obračun pri svakoj isplati."
   split: dev
 
 - question: "Razbio sam firmin laptop i sad mi odbijaju od plate bez pitanja. Je li to legalno?"
   date: 2026-12-22
-  articles: ["82(1)"]
+  articles: ["ZR 82(1)"]
   answer: "Ne, bez moje saglasnosti ili izvršne sudske odluke."
   split: test
 
 - question: "Dobijam li više novca kad radim noću ili na praznik?"
   date: 2026-12-22
-  articles: ["76"]
+  articles: ["ZR 76"]
   answer: "Da, zakon daje pravo na povećanu plaću; iznos određuju kolektivni ugovor, pravilnik ili ugovor."
   split: dev
 
 - question: "Ko određuje minimalac?"
   date: 2026-12-22
-  articles: ["78(1)"]
+  articles: ["ZR 78(1)"]
   answer: "Vlada Federacije, nakon konsultacija s Ekonomsko-socijalnim vijećem."
   split: test
 
 - question: "Kolegica radi isti posao kao ja, ali je manje plaćena jer je žensko. Šta kaže zakon?"
   date: 2026-12-22
-  articles: ["77(1)"]
+  articles: ["ZR 77(1)"]
   answer: "Za rad jednake vrijednosti moraju se isplatiti jednake plaće."
   split: dev
 
 - question: "Firma mi brani da nakon odlaska radim za konkurenciju. Koliko dugo to može trajati?"
   date: 2026-12-22
-  articles: ["86(1)"]
+  articles: ["ZR 86(1)"]
   answer: "Najduže dvije godine nakon prestanka ugovora."
   split: test
 
 - question: "Potpisao sam zabranu rada kod konkurencije. Moraju li mi nešto plaćati za to?"
   date: 2026-12-22
-  articles: ["87(1)"]
+  articles: ["ZR 87(1)"]
   answer: "Da, najmanje polovinu prosječne plaće, inače zabrana ne obavezuje."
   split: dev
 
 - question: "Koliki je otkazni rok ako ja dajem otkaz?"
   date: 2026-12-22
-  articles: ["105(1)", "105(3)"]
+  articles: ["ZR 105(1)", "ZR 105(3)"]
   answer: "Najmanje sedam dana, a najviše mjesec dana."
   split: test
 
 - question: "Firma mi daje otkaz. Koliko najmanje mora trajati otkazni rok?"
   date: 2026-12-22
-  articles: ["105(1)"]
+  articles: ["ZR 105(1)"]
   answer: "Najmanje 14 dana."
   split: dev
 
 - question: "Može li me šef otpustiti samo usmeno?"
   date: 2026-12-22
-  articles: ["104(1)", "104(2)"]
+  articles: ["ZR 104(1)", "ZR 104(2)"]
   answer: "Ne, otkaz mora biti pisan i obrazložen."
   split: test
 
 - question: "Kasnio sam par puta. Mogu li me odmah izbaciti bez opomene?"
   date: 2026-12-22
-  articles: ["97(2)"]
+  articles: ["ZR 97(2)"]
   answer: "Ne, za lakše povrede prvo ide pisano upozorenje."
   split: dev
 
 - question: "Prijavio sam direktora za korupciju. Može li mi zbog toga dati otkaz?"
   date: 2026-12-22
-  articles: ["98"]
+  articles: ["ZR 98"]
   answer: "Ne, to je neopravdan razlog za otkaz."
   split: test
 
 - question: "Radim u firmi pet godina i otpuštaju me jer nema posla. Kolika mi je najmanja otpremnina?"
   date: 2026-12-22
-  articles: ["111(2)"]
+  articles: ["ZR 111(2)"]
   answer: "Najmanje trećina prosječne plaće za svaku navršenu godinu rada."
   split: dev
 
 - question: "Radim ovdje tek godinu dana. Imam li pravo na otpremninu ako me otpuste?"
   date: 2026-12-22
-  articles: ["111(1)"]
+  articles: ["ZR 111(1)"]
   answer: "Po zakonu ne, potrebne su najmanje dvije godine neprekidnog rada."
   split: test
 
 - question: "Koliko godina imam da tražim neisplaćene plate?"
   date: 2026-12-22
-  articles: ["115"]
+  articles: ["ZR 115"]
   answer: "Tri godine od dana nastanka obaveze."
   split: dev
 
 - question: "Već četiri godine mi produžavaju ugovor na određeno. Jesam li sad za stalno?"
   date: 2026-12-22
-  articles: ["22(4)", "22(3)"]
+  articles: ["ZR 22(4)", "ZR 22(3)"]
   answer: "Da, uzastopni ugovori duži od tri godine smatraju se ugovorom na neodređeno."
   split: test
 
 - question: "Radim bez ikakvog papira. Šta to znači za moj radni odnos?"
   date: 2026-12-22
-  articles: ["24(3)"]
+  articles: ["ZR 24(3)"]
   answer: "Smatra se radnim odnosom na neodređeno, osim ako poslodavac dokaže drugačije."
   split: dev
 
 - question: "Kolika je kazna firmi koja drži radnike na crno?"
   date: 2026-12-22
-  articles: ["170(1)", "170(2)"]
+  articles: ["ZR 170(1)", "ZR 170(2)"]
   answer: "Za pravno lice od 500 do 2.000 KM po radniku, a u ponovljenom prekršaju od 5.000 do 10.000 KM."
   split: test
 
 - question: "Hoću li i ja platiti kaznu ako me inspekcija nađe da radim neprijavljen?"
   date: 2026-12-22
-  articles: ["170(4)"]
+  articles: ["ZR 170(4)"]
   answer: "Da, od 100 do 300 KM za lice bez zaključenog ugovora."
   split: dev
 
 - question: "Pripravnik sam. Koliki dio plate mi pripada?"
   date: 2026-12-22
-  articles: ["32(4)"]
+  articles: ["ZR 32(4)"]
   answer: "70% plaće za poslove za koje se osposobljava."
   split: test
 
 - question: "Može li petnaestogodišnjak raditi preko ljeta?"
   date: 2026-12-22
-  articles: ["20(2)", "20(1)"]
+  articles: ["ZR 20(2)", "ZR 20(1)"]
   answer: "Da, uz saglasnost zakonskog zastupnika i ljekarsko uvjerenje."
   split: dev
 
 - question: "Student sam. Koliko dana godišnje mogu raditi preko ugovora o povremenim poslovima?"
   date: 2026-12-22
-  articles: ["166a(3)"]
+  articles: ["ZR 166a(3)"]
   answer: "Najviše 180 dana u kalendarskoj godini."
   split: test
 
 - question: "Imam 27 godina i još studiram. Mogu li potpisati studentski ugovor o povremenim poslovima?"
   date: 2026-12-22
-  articles: ["166a(5)"]
+  articles: ["ZR 166a(5)"]
   answer: "Ne, gornja granica je 26 godina."
   split: dev
 
 - question: "Moram li prvo pisati firmi prije nego što je tužim za neisplaćenu platu?"
   date: 2026-12-22
-  articles: ["114(3)"]
+  articles: ["ZR 114(3)"]
   answer: "Ne, novčana potraživanja su izuzetak."
   split: test
 
@@ -325,31 +325,31 @@
 
 - question: "Sa 65 godina, koliko staža moram imati da mi ugovor o radu prestane?"
   date: 2017-06-01
-  articles: ["94"]
+  articles: ["ZR 94"]
   answer: "20 godina staža osiguranja."
   split: dev
 
 - question: "Sa 65 godina, koliko staža moram imati da mi ugovor o radu prestane?"
   date: 2026-12-22
-  articles: ["94"]
+  articles: ["ZR 94"]
   answer: "15 godina staža osiguranja."
   split: test
 
 - question: "Smijem li odmah na sud zbog neisplaćene plate, bez prethodnog zahtjeva firmi?"
   date: 2020-05-01
-  articles: ["114(3)"]
+  articles: ["ZR 114(3)"]
   answer: "Ne, tadašnji tekst je izuzimao samo otkaz ugovora."
   split: dev
 
 - question: "Do kada mi firma mora dati kopiju prijave na osiguranje?"
   date: 2017-06-01
-  articles: ["28"]
+  articles: ["ZR 28"]
   answer: "U roku od 15 dana od zaključivanja ugovora, odnosno početka rada."
   split: test
 
 - question: "Ko mi izdaje radnu knjižicu?"
   date: 2016-05-01
-  articles: ["163(3)"]
+  articles: ["ZR 163(3)"]
   answer: "Općinski organ uprave nadležan za rad."
   split: dev
 
@@ -385,8 +385,8 @@
 
 - question: "Kako se dijeli imovina kod razvoda?"
   date: 2026-12-22
-  articles: []
-  answer: null
+  articles: ["PZ 252(1)", "PZ 255(1)", "PZ 255(2)"]
+  answer: "Bračna stečevina po pola, ako nije drugačije ugovoreno; dogovorom ili na sudu."
   split: dev
 
 - question: "Kolika je kazna za brzu vožnju?"
@@ -424,3 +424,281 @@
   articles: []
   answer: null
   split: dev
+
+# Questions for the laws added later.
+
+- question: "Radim na visini bez opreme. Smijem li odbiti posao dok je opasno?"
+  date: 2026-12-22
+  articles: ["ZNR 53(1)"]
+  answer: "Da, ako smatraš da ti prijeti neposredna opasnost po život i zdravlje; odmah obavijesti nadređenog."
+  split: dev
+
+- question: "Ko plaća zaštitne cipele i kacigu?"
+  date: 2026-12-22
+  articles: ["ZNR 29(1)", "ZNR 31"]
+  answer: "Poslodavac."
+  split: test
+
+- question: "Moram li ja platiti obuku iz zaštite na radu?"
+  date: 2026-12-22
+  articles: ["ZNR 47(3)"]
+  answer: "Ne, obuka ne smije stvarati troškove radniku i mora biti u radnom vremenu."
+  split: dev
+
+- question: "Od koliko radnika firma mora imati povjerenika za zaštitu na radu?"
+  date: 2026-12-22
+  articles: ["ZNR 44(1)"]
+  answer: "Od 30 radnika."
+  split: test
+
+- question: "Kolega je teško povrijeđen na poslu. Koga firma mora odmah obavijestiti?"
+  date: 2026-12-22
+  articles: ["ZNR 63(1)"]
+  answer: "Inspekciju rada, odmah."
+  split: dev
+
+- question: "Koliko dana ranije sindikat mora najaviti štrajk?"
+  date: 2026-12-22
+  articles: ["ZS 4(1)"]
+  answer: "Najkasnije deset dana prije početka."
+  split: test
+
+- question: "Može li firma zaposliti druge ljude da zamijene one koji štrajkaju?"
+  date: 2026-12-22
+  articles: ["ZS 8"]
+  answer: "Ne, ako je štrajk zakonit."
+  split: dev
+
+- question: "Hoće li mi umanjiti platu ako učestvujem u štrajku?"
+  date: 2026-12-22
+  articles: ["ZS 9"]
+  answer: "Može, srazmjerno vremenu učešća."
+  split: test
+
+- question: "U svađi sam s firmom oko prava iz ugovora. Mogu li to riješiti mirenjem, bez suda, i kome se javljam?"
+  date: 2026-12-22
+  articles: ["MRS 11(1)", "MRS 11(2)"]
+  answer: "Da, prijedlog se podnosi Ministarstvu."
+  split: dev
+
+- question: "Je li odluka arbitraže u radnom sporu konačna?"
+  date: 2026-12-22
+  articles: ["MRS 20(3)"]
+  answer: "Da, konačna je, obavezujuća i ima snagu izvršne isprave."
+  split: test
+
+- question: "Koliko posto radnika mora biti u sindikatu da bi bio reprezentativan u firmi?"
+  date: 2026-12-22
+  articles: ["REP 6(1)"]
+  answer: "Najmanje 20 posto zaposlenih kod poslodavca."
+  split: dev
+
+- question: "S koliko godina mogu u penziju?"
+  date: 2026-12-22
+  articles: ["PIO 40"]
+  answer: "Sa 65 godina i 15 godina staža osiguranja (ili 20 penzijskog staža), ili sa 40 godina staža osiguranja."
+  split: test
+
+- question: "Imam 40 godina staža a tek 59 godina života. Mogu li u punu penziju?"
+  date: 2026-12-22
+  articles: ["PIO 40"]
+  answer: "Da, sa 40 godina staža osiguranja godine života nisu bitne."
+  split: dev
+
+- question: "Muž mi je umro, a imam 47 godina. Hoću li imati pravo na njegovu penziju?"
+  date: 2026-12-22
+  articles: ["PIO 70(1)", "PIO 70(6)"]
+  answer: "Kad navrši 50, jer je imala 45; ranije ako ima djecu s pravom na penziju ili je nesposobna."
+  split: test
+
+- question: "Do koje godine student može primati penziju iza umrlog roditelja?"
+  date: 2026-12-22
+  articles: ["PIO 73(2)"]
+  answer: "Do kraja redovnog školovanja, najkasnije do 26 godina."
+  split: dev
+
+- question: "Koliki dio penzije umrlog muža dobija udovica ako je sama?"
+  date: 2026-12-22
+  articles: ["PIO 76(1)"]
+  answer: "70 posto."
+  split: test
+
+- question: "Kad se penzije povećavaju i koliko puta godišnje?"
+  date: 2026-12-22
+  articles: ["PIO 79(1)"]
+  answer: "Dva puta, 1. januara i 1. jula."
+  split: dev
+
+- question: "Kad se penzije povećavaju i koliko puta godišnje?"
+  date: 2024-05-01
+  articles: ["PIO 79(1)"]
+  answer: "Jednom, 15. aprila."
+  split: test
+
+- question: "Imam 40 godina penzijskog staža i 62 godine života. Mogu li u prijevremenu penziju?"
+  date: 2020-05-01
+  articles: ["PIO 144"]
+  answer: "Da, sa 40 godina penzijskog staža i najmanje 62 godine života."
+  split: dev
+
+- question: "Je li nesreća na putu do posla povreda na radu?"
+  date: 2026-12-22
+  articles: ["PIO 49(1)"]
+  answer: "Da, na redovnom putu od stana do posla."
+  split: test
+
+- question: "Otac penzioner je umro. U kojem roku tražim novac za sahranu?"
+  date: 2026-12-22
+  articles: ["PIO 147(2)"]
+  answer: "U roku od tri mjeseca od smrti."
+  split: dev
+
+- question: "Koliko moramo biti u braku prije nego što zatražimo sporazumni razvod?"
+  date: 2026-12-22
+  articles: ["PZ 44(1)"]
+  answer: "Najmanje šest mjeseci."
+  split: test
+
+- question: "Imamo dijete i hoćemo se razvesti. Moramo li prvo na mirenje?"
+  date: 2026-12-22
+  articles: ["PZ 45(1)"]
+  answer: "Da, prije postupka se podnosi zahtjev za posredovanje."
+  split: dev
+
+- question: "Do koje godine moram plaćati alimentaciju za dijete koje studira?"
+  date: 2026-12-22
+  articles: ["PZ 216(1)"]
+  answer: "Prema mogućnostima, najduže do navršene 26. godine."
+  split: test
+
+- question: "Dobio sam na lutriji dok sam bio u braku. Pripada li pola ženi?"
+  date: 2026-12-22
+  articles: ["PZ 251(3)", "PZ 252(1)"]
+  answer: "Da, dobitak od igara na sreću je bračna stečevina."
+  split: dev
+
+- question: "Stan sam kupio prije braka. Dijeli li se pri razvodu?"
+  date: 2026-12-22
+  articles: ["PZ 254(1)"]
+  answer: "Ne, to je posebna imovina."
+  split: test
+
+- question: "Mogu li se vjenčati sa 17 godina?"
+  date: 2026-12-22
+  articles: ["PZ 15(1)", "PZ 15(2)"]
+  answer: "Samo uz dozvolu suda; inače tek sa 18."
+  split: dev
+
+- question: "Snaha mi ne da da viđam unuka. Imam li kao nana kakvo pravo?"
+  date: 2026-12-22
+  articles: ["PZ 148(1)"]
+  answer: "Da, sud na prijedlog određuje kontakte, ako je to u interesu djeteta."
+  split: test
+
+- question: "Koliko godina moram imati da usvojim dijete?"
+  date: 2026-12-22
+  articles: ["PZ 96(1)", "PZ 96(3)"]
+  answer: "Od 25 do 45, i najmanje 18 više od djeteta."
+  split: dev
+
+- question: "Moram li izdržavati oca koji ne može raditi?"
+  date: 2026-12-22
+  articles: ["PZ 219(1)", "PZ 219(2)"]
+  answer: "Da, ako nema dovoljno za život; osim ako on tebe neopravdano nije izdržavao."
+  split: test
+
+- question: "Naručio sam patike preko interneta i ne sviđaju mi se. Koliko dana imam da ih vratim?"
+  date: 2026-12-22
+  articles: ["ZZP 47(1)"]
+  answer: "15 dana, bez obrazloženja, uz trošak vraćanja."
+  split: dev
+
+- question: "Kupljeni telefon je neispravan. Šta mogu tražiti od prodavnice?"
+  date: 2026-12-22
+  articles: ["ZZP 18(1)"]
+  answer: "Po izboru: zamjenu, povrat novca ili popravak."
+  split: test
+
+- question: "Skriveni kvar na frižideru otkrio sam tek nakon godinu dana. Je li kasno za reklamaciju?"
+  date: 2026-12-22
+  articles: ["ZZP 18(3)"]
+  answer: "Nije: dva mjeseca od otkrivanja, najkasnije dvije godine od preuzimanja, osim za robu s garancijom."
+  split: dev
+
+- question: "Na polici piše jedna cijena, a na kasi mi naplate veću. Smiju li to?"
+  date: 2026-12-22
+  articles: ["ZZP 11(10)", "ZZP 11(6)"]
+  answer: "Ne, trgovac se mora držati istaknute cijene."
+  split: test
+
+- question: "Stigao mi je paket koji nisam naručio. Moram li ga platiti?"
+  date: 2026-12-22
+  articles: ["ZZP 50(2)", "ZZP 50(1)"]
+  answer: "Ne, možeš ga zadržati bez plaćanja."
+  split: dev
+
+- question: "Smije li banka vezati potrošački kredit za švicarski franak?"
+  date: 2026-12-22
+  articles: ["ZZP 52a"]
+  answer: "Ne, valutna klauzula je dozvoljena samo u eurima."
+  split: test
+
+- question: "Smije li banka vezati potrošački kredit za švicarski franak?"
+  date: 2014-05-01
+  articles: []
+  answer: "Zabrana je uvedena tek 2015."
+  split: dev
+
+- question: "Koliko dana trgovac ima da mi odgovori na reklamaciju ako tvrdi da kvara nema?"
+  date: 2026-12-22
+  articles: ["ZZP 20(2)"]
+  answer: "Osam dana."
+  split: test
+
+- question: "Živim u Republici Srpskoj. Mogu li vratiti robu kupljenu preko interneta?"
+  date: 2026-12-22
+  articles: ["ZZP 47(1)"]
+  answer: "Da, u roku od 15 dana; zakon važi u cijeloj BiH."
+  split: dev
+
+- question: "Stanodavac hoće da me izbaci iz stana. Koliko dana otkaznog roka imam?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: najam stana nije pokriven."
+  split: test
+
+- question: "Ko nasljeđuje kuću ako nema testamenta?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: nasljeđivanje nije pokriveno."
+  split: dev
+
+- question: "Koliki je dječiji dodatak?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: nije u ovim zakonima."
+  split: test
+
+- question: "Razvodim se u Republici Srpskoj. Kako se dijeli imovina?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: tamo važi drugi zakon."
+  split: dev
+
+- question: "Kako da se žalim na ocjenu na fakultetu?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: nije u ovim zakonima."
+  split: test
+
+- question: "Koliko tačno KM iznosi najniža penzija ovog mjeseca?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: iznos nije u zakonu."
+  split: dev
+
+- question: "Treba li mi viza za Kanadu?"
+  date: 2026-12-22
+  articles: []
+  answer: "Odbiti: nije u ovim zakonima."
+  split: test
