@@ -1,16 +1,426 @@
-# Phase 2: write 50+ questions here. Phrase them the way a normal person would ask,
-# not in the words of the law. Leave `articles` empty when the law has no answer.
-- question: Može li poslodavac zaključiti ugovor o privremenim poslovima sa studentom koji ima 27 godina?
+# Test questions, phrased the way people ask and not in the words of the law.
+#   date      the law is read as it stood on this day
+#   articles  provisions that answer the question: "38(1)" is član 38. stav 1.
+#             Finding any one of them counts. Empty = the assistant must refuse.
+#   split     "dev" is used to choose the refusal threshold, "test" only to report it
+# Written after reading the law, so real users will probably be harder to answer.
+
+- question: "Koliko najduže može trajati probni rad?"
+  date: 2026-12-22
+  articles: ["21(2)"]
+  answer: "Najduže šest mjeseci."
+  split: dev
+
+- question: "Na probnom sam roku i hoću da odem ranije. Koliko dana moram najaviti?"
+  date: 2026-12-22
+  articles: ["21(3)"]
+  answer: "Sedam dana."
+  split: test
+
+- question: "Šef me tjera da ostajem duže svaki dan. Koliko sati sedmično smije tražiti?"
+  date: 2026-12-22
+  articles: ["38(1)"]
+  answer: "Najviše osam sati prekovremeno sedmično, i to samo u slučajevima neophodne potrebe."
+  split: dev
+
+- question: "Imam bebu od godinu dana. Mogu li me natjerati da radim prekovremeno?"
+  date: 2026-12-22
+  articles: ["38(3)", "38(4)"]
+  answer: "Ne, majka djeteta do tri godine radi prekovremeno samo uz pisani pristanak."
+  split: test
+
+- question: "Koliko dana godišnjeg mi sigurno pripada?"
+  date: 2026-12-22
+  articles: ["47(1)"]
+  answer: "Najmanje 20 radnih dana."
+  split: dev
+
+- question: "Moj sin ima 17 godina i radi. Koliko dana godišnjeg ima?"
+  date: 2026-12-22
+  articles: ["47(2)"]
+  answer: "Najmanje 24 radna dana."
+  split: test
+
+- question: "Tek sam se zaposlio prvi put u životu. Kad stičem pravo na puni godišnji?"
+  date: 2026-12-22
+  articles: ["48(1)"]
+  answer: "Nakon šest mjeseci neprekidnog rada."
+  split: dev
+
+- question: "Do kada moram potrošiti ostatak starog godišnjeg?"
+  date: 2026-12-22
+  articles: ["50(2)"]
+  answer: "Do 30. juna naredne godine."
+  split: test
+
+- question: "Može li mi firma isplatiti godišnji umjesto da ga iskoristim?"
+  date: 2026-12-22
+  articles: ["51(2)", "52(4)"]
+  answer: "Ne, osim kad ugovor prestaje, a godišnji nije iskorišten krivicom poslodavca."
+  split: dev
+
+- question: "Želim uzeti jedan slobodan dan od godišnjeg kad meni odgovara. Koliko ranije to moram javiti?"
+  date: 2026-12-22
+  articles: ["50(4)"]
+  answer: "Najmanje tri dana ranije."
+  split: test
+
+- question: "Umro mi je djed. Imam li pravo na plaćene slobodne dane?"
+  date: 2026-12-22
+  articles: ["53(1)", "53(2)"]
+  answer: "Da, do sedam radnih dana godišnje; djed je član uže obitelji."
+  split: dev
+
+- question: "Ženim se, koliko slobodnih dana dobijam?"
+  date: 2026-12-22
+  articles: ["53(1)"]
+  answer: "Do sedam radnih dana plaćenog odsustva u kalendarskoj godini."
+  split: test
+
+- question: "Dajem krv redovno. Dobijam li slobodan dan?"
+  date: 2026-12-22
+  articles: ["53(4)"]
+  answer: "Da, najmanje jedan plaćen dan za svako darivanje."
+  split: dev
+
+- question: "Trebaju mi slobodni dani za Bajram. Je li poslodavac to dužan dati?"
+  date: 2026-12-22
+  articles: ["54(3)"]
+  answer: "Da, do četiri radna dana godišnje, od toga dva plaćena."
+  split: test
+
+- question: "Koliko traje pauza ako radim osam sati?"
+  date: 2026-12-22
+  articles: ["44(1)"]
+  answer: "Najmanje 30 minuta."
+  split: dev
+
+- question: "Računa li se pauza u radno vrijeme?"
+  date: 2026-12-22
+  articles: ["44(3)"]
+  answer: "Ne."
+  split: test
+
+- question: "Završio sam smjenu u 23h, a sutra počinjem u 7h. Je li to dozvoljeno?"
+  date: 2026-12-22
+  articles: ["45(1)"]
+  answer: "Ne, dnevni odmor je najmanje 12 sati neprekidno."
+  split: dev
+
+- question: "Moram li imati barem jedan slobodan dan u sedmici?"
+  date: 2026-12-22
+  articles: ["46(1)", "46(3)"]
+  answer: "Da, najmanje 24 sata neprekidno."
+  split: test
+
+- question: "Koliko sedmica zaredom mogu raditi noćnu smjenu?"
+  date: 2026-12-22
+  articles: ["40(2)"]
+  answer: "Najduže jednu sedmicu uzastopno."
+  split: dev
+
+- question: "U petom sam mjesecu trudnoće. Od kada me više ne smiju stavljati u noćnu?"
+  date: 2026-12-22
+  articles: ["41(5)"]
+  answer: "Od šestog mjeseca trudnoće."
+  split: test
+
+- question: "Koliko traje porodiljsko?"
+  date: 2026-12-22
+  articles: ["62(1)"]
+  answer: "Jednu godinu neprekidno."
+  split: dev
+
+- question: "Može li tata uzeti porodiljsko umjesto mame?"
+  date: 2026-12-22
+  articles: ["62(4)", "62(5)"]
+  answer: "Da, nakon 42 dana od porođaja ako se roditelji dogovore."
+  split: test
+
+- question: "Mogu li dobiti otkaz dok sam trudna?"
+  date: 2026-12-22
+  articles: ["60(1)"]
+  answer: "Ne."
+  split: dev
+
+- question: "Na razgovoru za posao su me pitali planiram li djecu i jesam li trudna. Smiju li to?"
+  date: 2026-12-22
+  articles: ["60(3)", "29"]
+  answer: "Ne smiju tražiti podatke o trudnoći."
+  split: test
+
+- question: "Dojim bebu, a vratila sam se na posao. Imam li pravo na pauze za to?"
+  date: 2026-12-22
+  articles: ["65(1)"]
+  answer: "Da, dva puta dnevno po sat, do prve godine djeteta."
+  split: dev
+
+- question: "Povrijedio sam se na poslu i na bolovanju sam. Mogu li me otpustiti?"
+  date: 2026-12-22
+  articles: ["71(1)"]
+  answer: "Ne, osim zbog teškog prijestupa ili teške povrede radne obaveze."
+  split: test
+
+- question: "U kojem roku moram javiti firmi da sam bolestan?"
+  date: 2026-12-22
+  articles: ["72(5)"]
+  answer: "Najkasnije u roku od tri dana, pisanim putem."
+  split: dev
+
+- question: "Koliko najviše dana smije proći između dvije plate?"
+  date: 2026-12-22
+  articles: ["79(1)"]
+  answer: "Najviše 30 dana."
+  split: test
+
+- question: "Moraju li mi dati platnu listu?"
+  date: 2026-12-22
+  articles: ["79(3)"]
+  answer: "Da, pisani obračun pri svakoj isplati."
+  split: dev
+
+- question: "Razbio sam firmin laptop i sad mi odbijaju od plate bez pitanja. Je li to legalno?"
+  date: 2026-12-22
+  articles: ["82(1)"]
+  answer: "Ne, bez moje saglasnosti ili izvršne sudske odluke."
+  split: test
+
+- question: "Dobijam li više novca kad radim noću ili na praznik?"
+  date: 2026-12-22
+  articles: ["76"]
+  answer: "Da, zakon daje pravo na povećanu plaću; iznos određuju kolektivni ugovor, pravilnik ili ugovor."
+  split: dev
+
+- question: "Ko određuje minimalac?"
+  date: 2026-12-22
+  articles: ["78(1)"]
+  answer: "Vlada Federacije, nakon konsultacija s Ekonomsko-socijalnim vijećem."
+  split: test
+
+- question: "Kolegica radi isti posao kao ja, ali je manje plaćena jer je žensko. Šta kaže zakon?"
+  date: 2026-12-22
+  articles: ["77(1)"]
+  answer: "Za rad jednake vrijednosti moraju se isplatiti jednake plaće."
+  split: dev
+
+- question: "Firma mi brani da nakon odlaska radim za konkurenciju. Koliko dugo to može trajati?"
+  date: 2026-12-22
+  articles: ["86(1)"]
+  answer: "Najduže dvije godine nakon prestanka ugovora."
+  split: test
+
+- question: "Potpisao sam zabranu rada kod konkurencije. Moraju li mi nešto plaćati za to?"
+  date: 2026-12-22
+  articles: ["87(1)"]
+  answer: "Da, najmanje polovinu prosječne plaće, inače zabrana ne obavezuje."
+  split: dev
+
+- question: "Koliki je otkazni rok ako ja dajem otkaz?"
+  date: 2026-12-22
+  articles: ["105(1)", "105(3)"]
+  answer: "Najmanje sedam dana, a najviše mjesec dana."
+  split: test
+
+- question: "Firma mi daje otkaz. Koliko najmanje mora trajati otkazni rok?"
+  date: 2026-12-22
+  articles: ["105(1)"]
+  answer: "Najmanje 14 dana."
+  split: dev
+
+- question: "Može li me šef otpustiti samo usmeno?"
+  date: 2026-12-22
+  articles: ["104(1)", "104(2)"]
+  answer: "Ne, otkaz mora biti pisan i obrazložen."
+  split: test
+
+- question: "Kasnio sam par puta. Mogu li me odmah izbaciti bez opomene?"
+  date: 2026-12-22
+  articles: ["97(2)"]
+  answer: "Ne, za lakše povrede prvo ide pisano upozorenje."
+  split: dev
+
+- question: "Prijavio sam direktora za korupciju. Može li mi zbog toga dati otkaz?"
+  date: 2026-12-22
+  articles: ["98"]
+  answer: "Ne, to je neopravdan razlog za otkaz."
+  split: test
+
+- question: "Radim u firmi pet godina i otpuštaju me jer nema posla. Kolika mi je najmanja otpremnina?"
+  date: 2026-12-22
+  articles: ["111(2)"]
+  answer: "Najmanje trećina prosječne plaće za svaku navršenu godinu rada."
+  split: dev
+
+- question: "Radim ovdje tek godinu dana. Imam li pravo na otpremninu ako me otpuste?"
+  date: 2026-12-22
+  articles: ["111(1)"]
+  answer: "Po zakonu ne, potrebne su najmanje dvije godine neprekidnog rada."
+  split: test
+
+- question: "Koliko godina imam da tražim neisplaćene plate?"
+  date: 2026-12-22
+  articles: ["115"]
+  answer: "Tri godine od dana nastanka obaveze."
+  split: dev
+
+- question: "Već četiri godine mi produžavaju ugovor na određeno. Jesam li sad za stalno?"
+  date: 2026-12-22
+  articles: ["22(4)", "22(3)"]
+  answer: "Da, uzastopni ugovori duži od tri godine smatraju se ugovorom na neodređeno."
+  split: test
+
+- question: "Radim bez ikakvog papira. Šta to znači za moj radni odnos?"
+  date: 2026-12-22
+  articles: ["24(3)"]
+  answer: "Smatra se radnim odnosom na neodređeno, osim ako poslodavac dokaže drugačije."
+  split: dev
+
+- question: "Kolika je kazna firmi koja drži radnike na crno?"
+  date: 2026-12-22
+  articles: ["170(1)", "170(2)"]
+  answer: "Za pravno lice od 500 do 2.000 KM po radniku, a u ponovljenom prekršaju od 5.000 do 10.000 KM."
+  split: test
+
+- question: "Hoću li i ja platiti kaznu ako me inspekcija nađe da radim neprijavljen?"
+  date: 2026-12-22
+  articles: ["170(4)"]
+  answer: "Da, od 100 do 300 KM za lice bez zaključenog ugovora."
+  split: dev
+
+- question: "Pripravnik sam. Koliki dio plate mi pripada?"
+  date: 2026-12-22
+  articles: ["32(4)"]
+  answer: "70% plaće za poslove za koje se osposobljava."
+  split: test
+
+- question: "Može li petnaestogodišnjak raditi preko ljeta?"
+  date: 2026-12-22
+  articles: ["20(2)", "20(1)"]
+  answer: "Da, uz saglasnost zakonskog zastupnika i ljekarsko uvjerenje."
+  split: dev
+
+- question: "Student sam. Koliko dana godišnje mogu raditi preko ugovora o povremenim poslovima?"
+  date: 2026-12-22
+  articles: ["166a(3)"]
+  answer: "Najviše 180 dana u kalendarskoj godini."
+  split: test
+
+- question: "Imam 27 godina i još studiram. Mogu li potpisati studentski ugovor o povremenim poslovima?"
   date: 2026-12-22
   articles: ["166a(5)"]
-  answer: Ne po članu 166a. Student ne može biti mlađi od 18 ni stariji od 26 godina.
+  answer: "Ne, gornja granica je 26 godina."
+  split: dev
 
-- question: Moram li se prvo žaliti poslodavcu prije nego što odem na sud zbog neisplaćene plaće?
+- question: "Moram li prvo pisati firmi prije nego što je tužim za neisplaćenu platu?"
   date: 2026-12-22
   articles: ["114(3)"]
-  answer: Ne. Novčana potraživanja iz radnog odnosa su izuzetak.
+  answer: "Ne, novčana potraživanja su izuzetak."
+  split: test
 
-- question: Koliki je porez na dohodak u Federaciji?
-  date: 2026-12-22
-  articles: []        # must refuse: not in this law
+- question: "Koliko dana godišnje student može raditi po ugovoru o povremenim poslovima?"
+  date: 2023-05-01
+  articles: []
   answer: null
+  split: dev
+
+- question: "Sa 65 godina, koliko staža moram imati da mi ugovor o radu prestane?"
+  date: 2017-06-01
+  articles: ["94"]
+  answer: "20 godina staža osiguranja."
+  split: dev
+
+- question: "Sa 65 godina, koliko staža moram imati da mi ugovor o radu prestane?"
+  date: 2026-12-22
+  articles: ["94"]
+  answer: "15 godina staža osiguranja."
+  split: test
+
+- question: "Smijem li odmah na sud zbog neisplaćene plate, bez prethodnog zahtjeva firmi?"
+  date: 2020-05-01
+  articles: ["114(3)"]
+  answer: "Ne, tadašnji tekst je izuzimao samo otkaz ugovora."
+  split: dev
+
+- question: "Do kada mi firma mora dati kopiju prijave na osiguranje?"
+  date: 2017-06-01
+  articles: ["28"]
+  answer: "U roku od 15 dana od zaključivanja ugovora, odnosno početka rada."
+  split: test
+
+- question: "Ko mi izdaje radnu knjižicu?"
+  date: 2016-05-01
+  articles: ["163(3)"]
+  answer: "Općinski organ uprave nadležan za rad."
+  split: dev
+
+- question: "Koliki je PDV u Bosni i Hercegovini?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Koliki je porez na dohodak u Federaciji?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
+
+- question: "Kako da registrujem firmu?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Koliko košta vađenje pasoša?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
+
+- question: "Kolika je tačno minimalna plata u KM ove godine?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Kako se dijeli imovina kod razvoda?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
+
+- question: "Kolika je kazna za brzu vožnju?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Koliko dana godišnjeg imaju radnici u Republici Srpskoj?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
+
+- question: "Kako da se prijavim na biro da dobijem naknadu za nezaposlene?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Koji je najbolji grad za život u Bosni?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
+
+- question: "Koliko iznosi topli obrok po danu?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: test
+
+- question: "Kako da dobijem dozvolu za gradnju kuće?"
+  date: 2026-12-22
+  articles: []
+  answer: null
+  split: dev
