@@ -11,14 +11,14 @@ def client(test_db_url, monkeypatch):
     monkeypatch.setattr(models, "rerank_scores", fake_rerank)
     monkeypatch.setattr(api, "DATABASE_URL", test_db_url)
     monkeypatch.setattr(api, "get_llm", lambda: lambda system, prompt: {
-        "answerable": True, "answer": "Šest mjeseci.", "citations": ["21(2)"]})
+        "answerable": True, "answer": "Šest mjeseci.", "citations": ["ZR 21(2)"]})
     with TestClient(api.app) as c:
         yield c
 
 
 def test_ask(client):
     r = client.post("/api/ask", json={"question": "Koliko traje probni rad?", "day": "2026-12-22"}).json()
-    assert r["status"] == "answered" and r["citations"][0]["ref"] == "21(2)"
+    assert r["status"] == "answered" and r["citations"][0]["ref"] == "ZR 21(2)"
 
 
 @pytest.mark.parametrize("body", [{}, {"question": "x"}, {"question": "a" * 501}, {"question": "dobro", "day": "juče"}])
@@ -27,10 +27,11 @@ def test_bad_input_is_rejected(client, body):
 
 
 def test_article_history(client):
-    assert [v["source"] for v in client.get("/api/articles/114").json()] == ["26/16", "89/18", "44/22"]
-    assert client.get("/api/articles/999").status_code == 404
+    assert [v["source"] for v in client.get("/api/articles/ZR/114").json()] == ["26/16", "89/18", "44/22"]
+    assert client.get("/api/articles/ZR/999").status_code == 404
 
 
 def test_page_and_health(client):
-    assert "Pitaj Zakon o radu" in client.get("/").text
-    assert client.get("/health").json()["provisions"] > 700
+    assert "Pitaj zakone FBiH" in client.get("/").text
+    assert client.get("/health").json()["provisions"] > 2900
+    assert len(client.get("/api/laws").json()) == 8

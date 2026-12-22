@@ -11,7 +11,7 @@ from zakonrag.chunks import make_chunks
 from zakonrag.config import DATABASE_URL
 from zakonrag.index import index
 from zakonrag.search import Search
-from zakonrag.versions import build
+from zakonrag.versions import build_all
 
 
 def stems(text):
@@ -47,7 +47,7 @@ def test_db_url():
             raise
         pytest.skip("no database; start it with: docker compose up -d db")
     with psycopg.connect(url, autocommit=True) as conn:
-        index(conn, make_chunks(build()), fake_embed)
+        index(conn, make_chunks(build_all()), fake_embed)
     return url
 
 

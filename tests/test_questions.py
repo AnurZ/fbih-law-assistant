@@ -2,16 +2,15 @@
 import re
 
 from zakonrag.evaluate import load_questions
-from zakonrag.versions import build, law_on
+from zakonrag.versions import build, law_on, laws
 
 
 def test_accepted_provisions_exist_on_the_question_date():
-    versions = build()
+    versions = {law: build(law) for law in laws()}
     for q in load_questions():
-        law = law_on(versions, q["date"])
         for ref in q["articles"]:
-            number, stav = re.fullmatch(r"(\d+[a-z]?)(?:\((\d+)\))?", ref).groups()
-            numbers = [p.number for p in law[number].article.paragraphs]
+            law_id, number, stav = re.fullmatch(r"([A-Z]+) (\d+[a-z]?)(?:\((\d+)\))?", ref).groups()
+            numbers = [p.number for p in law_on(versions[law_id], q["date"])[number].article.paragraphs]
             assert (int(stav) if stav else None) in numbers, (q["question"], ref)
 
 

@@ -1,8 +1,9 @@
-"""Answer a question from the law, or refuse.
+"""Answer a question from the laws, or refuse.
 
 A wrong legal answer is worse than none, so there are four checks:
-  1. A question about Republika Srpska or Brčko is refused right away. They have their
-     own labour laws, and a small model ignored this rule when it was only in the prompt.
+  1. A question about Republika Srpska or Brčko only searches the state (BiH) laws. They
+     have their own labour and family laws, and a small model ignored this rule when it
+     was only in the prompt.
   2. If the best provision scores too low, we refuse without asking the model.
   3. The model may only use the provisions it was given, and can say it can't answer.
   4. An answer must cite provisions we really gave it; otherwise we throw it away
@@ -15,16 +16,19 @@ from datetime import date
 from .config import CONTEXT_SIZE, MIN_SCORE
 from .llm import LLMError
 from .search import Hit
+from .versions import laws
 
-REFUSAL = "Na ovo pitanje ne mogu odgovoriti na osnovu Zakona o radu FBiH."
-OTHER_LAW = "Ovaj zakon važi samo u Federaciji BiH. Republika Srpska i Brčko distrikt imaju svoje zakone o radu."
+REFUSAL = "Na ovo pitanje ne mogu odgovoriti na osnovu zakona koje poznajem."
+OTHER_LAW = ("Republika Srpska i Brčko distrikt imaju svoje zakone o tome, a ja poznajem samo zakone "
+             "Federacije BiH i Zakon o zaštiti potrošača BiH.")
 OTHER_PLACE = re.compile(r"\b(?:[Rr]epubli\w+ [Ss]rpsk\w+|[Bb]rčk\w+|RS|RS-[a-z]+)\b")
 
-SYSTEM = """Ti odgovaraš na pitanja o Zakonu o radu Federacije BiH.
+SYSTEM = """Ti odgovaraš na pitanja o zakonima Federacije BiH i o Zakonu o zaštiti potrošača BiH.
 Pravila:
 - Koristi samo odredbe koje su ti date. Ne koristi drugo znanje i ne nagađaj.
 - Ako odredbe ne odgovaraju na pitanje, vrati answerable=false i prazan answer.
-- Pitanja o drugim zakonima, drugim državama ili Republici Srpskoj nisu odgovoriva.
+- Ako pitanje traži drugi zakon ili podatak kojeg nema u odredbama, nije odgovorivo.
+- Odredbe su iz više zakona. Koristi samo onaj koji uređuje ono što se pita.
 - Odgovori na bosanskom jeziku, jednostavno, u najviše tri rečenice. Prvo reci odgovor.
 - Navedi uvjete i izuzetke ako mijenjaju odgovor.
 - U citations upiši oznake odredbi koje si koristio, tačno kako su napisane u uglastim zagradama. Ne piši ih u answer.
@@ -48,18 +52,25 @@ def build_prompt(question: str, day: date, hits: list[Hit]) -> str:
 
 
 def readable(text: str) -> str:
-    """Models sometimes leave our markers in the text: '[114(3)]' becomes '(član 114. stav 3.)'."""
+    """Models sometimes leave our markers in the text: '[ZR 114(3)]' becomes '(član 114. stav 3.)'."""
     def words(m):
         return f"(član {m[1]}." + (f" stav {m[2]}." if m[2] else "") + (f" tačka {m[3]}." if m[3] else "") + ")"
-    return re.sub(r"\[(\d+[a-z]?)(?:\((\d+)\))?(?: t\. (\d+))?\]", words, text)
+    return re.sub(r"\[(?:[A-Z]+ )?(\d+[a-z]?)(?:\((\d+)\))?(?: t\. (\w+))?\]", words, text)
+
+
+def search_for(question: str, search):
+    """Only the state laws apply in Republika Srpska and Brčko."""
+    if OTHER_PLACE.search(question):
+        return search.only([law.id for law in laws().values() if law.area == "BiH"])
+    return search
 
 
 def answer(question: str, day: date, search, llm, min_score: float = MIN_SCORE) -> Answer:
-    if OTHER_PLACE.search(question):
-        return Answer("refused", OTHER_LAW)
+    search = search_for(question, search)
+    refusal = OTHER_LAW if OTHER_PLACE.search(question) else REFUSAL
     hits = search(question, day, "rerank", CONTEXT_SIZE)
     if not hits or hits[0].score < min_score:
-        return Answer("refused", REFUSAL)
+        return Answer("refused", refusal)
     if llm is None:
         return Answer("sources_only", "", related=hits)
     provisions = search.whole_articles(hits, day)
@@ -71,7 +82,7 @@ def answer(question: str, day: date, search, llm, min_score: float = MIN_SCORE) 
     cited = {c.strip().strip("[]") for c in reply["citations"]}
     known = {h.ref for h in provisions}
     if not reply["answerable"] or not reply["answer"].strip():
-        return Answer("refused", REFUSAL, related=hits)
+        return Answer("refused", refusal, related=hits)
     if not cited or not cited <= known:
         return Answer("rejected", "", related=hits, problem="the model cited a provision it was not given")
     return Answer("answered", readable(reply["answer"].strip()),

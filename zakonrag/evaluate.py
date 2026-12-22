@@ -7,9 +7,11 @@ import time
 import psycopg
 import yaml
 
+from .answer import answer, search_for
 from .chunks import same_provision
 from .config import CONTEXT_SIZE, DATABASE_URL, MIN_SCORE, ROOT
 from .search import MODES, Search
+from .versions import laws
 
 FOLDER = ROOT / "evaluation"
 
@@ -50,17 +52,21 @@ def evaluate_search(search) -> str:
     answerable = [q for q in questions if q["articles"]]
     lines = ["| Method | Right provision first | In top 3 | In top 6 | MRR | Time per question |",
              "|---|---|---|---|---|---|"]
-    misses, scores, reads = [], {"dev": [], "test": []}, 0
+    misses, scores, reads, per_law = [], {"dev": [], "test": []}, 0, []
     for mode in MODES:
         search("probni rad", questions[0]["date"], mode)        # load the models first
         start = time.perf_counter()
-        found = [search(q["question"], q["date"], mode, 10) for q in questions]
+        found = [search_for(q["question"], search)(q["question"], q["date"], mode, 10) for q in questions]
         ms = (time.perf_counter() - start) / len(questions) * 1000
         results = [hits for hits, q in zip(found, questions) if q["articles"]]
         positions = [position(hits, q["articles"]) for hits, q in zip(results, answerable)]
         s = summary(positions)
         lines.append(f"| {mode} | {s['first']:.0%} | {s['top3']:.0%} | {s['top6']:.0%} | {s['mrr']:.2f} | {ms:.0f} ms |")
         if mode == "rerank":
+            for law in laws().values():
+                mine = [p for p, q in zip(positions, answerable) if q["articles"][0].split()[0] == law.id]
+                s = summary(mine)
+                per_law.append(f"| {law.name} | {len(mine)} | {s['first'] * len(mine):.0f} | {s['top6'] * len(mine):.0f} |")
             misses = [f"- {q['question']} ({q['date']}): expected {', '.join(q['articles'])}, "
                       f"first result {hits[0].ref if hits else 'none'}, right one {'at ' + str(p) if p else 'not in the first 10'}"
                       for q, hits, p in zip(answerable, results, positions) if p != 1]
@@ -78,6 +84,8 @@ def evaluate_search(search) -> str:
         *lines, "",
         f"The language model gets the whole articles of the first {CONTEXT_SIZE} results, not only the stav "
         f"that was found. That way it sees a right provision for {reads} of {len(answerable)} questions.", "",
+        "## The best method, law by law", "",
+        "| Law | Questions | Right provision first | In top 6 |", "|---|---|---|---|", *per_law, "",
         "## Refusing by score", "",
         f"Threshold in use: {MIN_SCORE} (suggested by the dev half: {suggested:.4f}).",
         f"On the test half it stops {off:.0%} of off-topic questions before the language model "
@@ -86,7 +94,6 @@ def evaluate_search(search) -> str:
 
 
 def evaluate_answers(search, llm, pause: float) -> str:
-    from .answer import answer
     rows = []
     for q in load_questions():
         result = answer(q["question"], q["date"], search, llm)

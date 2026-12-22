@@ -13,8 +13,9 @@ from datetime import date
 from .config import CANDIDATES
 
 MODES = ("keyword", "vector", "hybrid", "rerank")
-IN_FORCE = "valid_from <= %(day)s AND (valid_to IS NULL OR valid_to > %(day)s)"
-COLUMNS = "ref, article, title, context, text, valid_from, valid_to, source, note"
+IN_FORCE = """valid_from <= %(day)s AND (valid_to IS NULL OR valid_to > %(day)s)
+              AND (%(laws)s::text[] IS NULL OR law = ANY(%(laws)s))"""
+COLUMNS = "ref, law, law_name, article, title, context, text, valid_from, valid_to, older, source, note"
 
 # Words that say nothing about the subject. Postgres has no such list for our language.
 STOP_WORDS = set("""a ako ali bez bi bih bio biti će da dok do dobijam ga gdje i ih ili im imam ima iz je
@@ -26,12 +27,15 @@ smiju su šta što ta te to tog u uz za zbog znači""".split())
 @dataclass
 class Hit:
     ref: str
+    law: str
+    law_name: str
     article: str
     title: str
     context: str
     text: str
     valid_from: date
     valid_to: date | None
+    older: bool
     source: str
     note: str | None
     score: float
@@ -40,6 +44,13 @@ class Hit:
 class Search:
     def __init__(self, conn, embed, rerank_scores):
         self.conn, self.embed, self.rerank_scores = conn, embed, rerank_scores
+        self.laws: list[str] | None = None      # None means all laws
+
+    def only(self, laws: list[str]) -> "Search":
+        """The same search, limited to some laws."""
+        other = Search(self.conn, self.embed, self.rerank_scores)
+        other.laws = laws
+        return other
 
     def __call__(self, question: str, day: date, mode: str = "rerank", limit: int = 10) -> list[Hit]:
         if mode == "keyword":
@@ -57,13 +68,13 @@ class Search:
         often in different stavovi, and search may only find one of them. Of a long
         list (the fines), only the points that were found are kept."""
         found = {h.ref: h for h in hits}
-        articles = list(dict.fromkeys(h.article for h in hits))     # best article first
+        articles = list(dict.fromkeys(f"{h.law} {h.article}" for h in hits))    # best article first
         rows = self._query(
             "SELECT {columns}, 0.0 AS score FROM provisions"
-            " WHERE article = ANY(%(articles)s) AND {in_force} ORDER BY id",
+            " WHERE law || ' ' || article = ANY(%(articles)s) AND {in_force} ORDER BY id",
             articles=articles, day=day)
         rows = [found.get(r.ref, r) for r in rows if r.ref in found or " t. " not in r.ref]
-        return sorted(rows, key=lambda r: articles.index(r.article))
+        return sorted(rows, key=lambda r: articles.index(f"{r.law} {r.article}"))
 
     def _keyword(self, question, day, limit):
         words = [w for w in re.findall(r"\w+", question.lower()) if w not in STOP_WORDS]
@@ -84,12 +95,13 @@ class Search:
     def _rerank(self, question, hits):
         if not hits:
             return []
-        texts = [f"{h.context}\n{h.text}" if h.context else h.text for h in hits]
+        texts = [f"{h.context}\n{h.text}" for h in hits]
         for hit, score in zip(hits, self.rerank_scores(question, texts)):
             hit.score = score
         return sorted(hits, key=lambda h: -h.score)
 
     def _query(self, sql, **params):
+        params["laws"] = self.laws
         rows = self.conn.execute(sql.format(columns=COLUMNS, in_force=IN_FORCE), params).fetchall()
         return [Hit(*row) for row in rows]
 

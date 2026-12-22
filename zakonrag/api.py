@@ -13,7 +13,7 @@ from .answer import answer
 from .config import DATABASE_URL
 from .llm import get_llm
 from .search import Search
-from .versions import build
+from .versions import build_all, laws
 
 PAGE = Path(__file__).parent / "page.html"
 
@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
     app.state.embed, app.state.rerank_scores, app.state.llm = embed, rerank_scores, get_llm()
     embed(["test"])                     # load both models before the first visitor
     rerank_scores("test", ["test"])
-    app.state.versions = build()
+    app.state.versions = build_all()
     yield
 
 
@@ -57,12 +57,17 @@ def ask(body: Question, request: Request):
     return {"day": day, **asdict(result)}
 
 
-@app.get("/api/articles/{number}")
-def article_history(number: str, request: Request):
+@app.get("/api/laws")
+def list_laws():
+    return [{"id": law.id, "name": law.name, "topic": law.topic} for law in laws().values()]
+
+
+@app.get("/api/articles/{law}/{number}")
+def article_history(law: str, number: str, request: Request):
     """Every version of one article, oldest first."""
-    versions = [v for v in request.app.state.versions if v.article.number == number]
+    versions = [v for v in request.app.state.versions if v.law.id == law and v.article.number == number]
     if not versions:
-        raise HTTPException(404, f"Član {number}. ne postoji.")
+        raise HTTPException(404, f"{law} {number} ne postoji.")
     return [{"title": v.article.title, "valid_from": v.valid_from, "valid_to": v.valid_to,
              "source": v.source, "note": v.note,
              "paragraphs": [{"number": p.number, "text": p.full_text()} for p in v.article.paragraphs]}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitaj Zakon o radu FBiH</title>
+<title>Pitaj zakone FBiH</title>
 <style>
 :root { color-scheme:light dark; --ink:#1b2430; --soft:#5b6675; --line:#d9dee5; --paper:#fff; --bg:#f3f5f7; --accent:#14532d; --warn:#7a4b00; --warnbg:#fff6e0; }
 @media (prefers-color-scheme: dark) {
@@ -38,8 +38,8 @@ footer { border-top:1px solid var(--line); margin-top:40px; padding-top:16px }
 </head>
 <body>
 <main>
-  <h1>Pitaj Zakon o radu FBiH</h1>
-  <p class="soft">Odgovor uvijek navodi tačan član, onako kako je važio na dan koji izabereš.</p>
+  <h1>Pitaj zakone FBiH</h1>
+  <p class="soft">Rad, penzije, porodica i zaštita potrošača. Odgovor uvijek navodi tačan član, onako kako je važio na dan koji izabereš.</p>
 
   <form id="form">
     <label for="question">Tvoje pitanje</label>
@@ -56,7 +56,13 @@ footer { border-top:1px solid var(--line); margin-top:40px; padding-top:16px }
 
   <div id="result" aria-live="polite"></div>
 
-  <footer class="soft">Ovo nije pravni savjet. Tekst zakona je iz dokumenata Parlamenta FBiH i sadrži izmjene do Sl. novina FBiH 39/24. Za važne odluke pitaj advokata ili sindikat.</footer>
+  <details class="soft">
+    <summary>Koje zakone poznajem</summary>
+    <ul id="laws"></ul>
+    <p>Ne poznajem druge zakone, na primjer o najmu stana, nasljeđivanju ili porezima, niti kantonalne propise i sudske odluke.</p>
+  </details>
+
+  <footer class="soft">Ovo nije pravni savjet. Izmjene zakona su provjerene do avgusta 2026. Za važne odluke pitaj advokata ili sindikat.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -64,9 +70,12 @@ const now = new Date();
 const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 $("day").value = today;
 
+fetch("/api/laws").then(r => r.json()).then(list => list.forEach(l => add($("laws"), "li", l.name)));
+
 for (const [text, day] of [
   ["Koliko najduže može trajati probni rad?", today],
-  ["Može li me šef otpustiti samo usmeno?", today],
+  ["S koliko godina mogu u penziju?", today],
+  ["Koliko dana imam da vratim robu kupljenu preko interneta?", today],
   ["Mogu li odmah na sud zbog neisplaćene plate?", "2020-05-01"],
 ]) {
   const b = document.createElement("button");
@@ -92,9 +101,12 @@ function add(parent, tag, text, cls) {
 
 function addLaw(parent, h) {
   const box = add(parent, "article", "", "law");
-  const m = h.ref.match(/^(\w+)(?:\((\d+)\))?(?: t\. (\d+))?$/);
+  const m = h.ref.match(/^\w+ (\w+)(?:\((\d+)\))?(?: t\. (\w+))?$/);
   add(box, "h3", `Član ${m[1]}.` + (m[2] ? ` stav ${m[2]}.` : "") + (m[3] ? ` tačka ${m[3]}.` : "") + (h.title ? ` ${h.title}` : ""));
-  add(box, "div", `Važi od ${show(h.valid_from)}` + (h.valid_to ? ` do ${show(dayBefore(h.valid_to))}` : "") + `, Sl. novine FBiH ${h.source}`, "soft");
+  const from = h.older ? `Na snazi i prije ${show(h.valid_from)}` : `Važi od ${show(h.valid_from)}`;
+  const gazette = h.law === "ZZP" ? "Sl. glasnik BiH" : "Sl. novine FBiH";
+  add(box, "div", h.law_name, "soft");
+  add(box, "div", from + (h.valid_to ? ` do ${show(dayBefore(h.valid_to))}` : "") + `, ${gazette} ${h.source}`, "soft");
   add(box, "pre", h.text);
   if (h.note) add(box, "div", h.note, "note");
 }

@@ -1,17 +1,18 @@
-"""python -m zakonrag.index  ->  load the law into Postgres with its vectors"""
+"""python -m zakonrag.index  ->  load the laws into Postgres with its vectors"""
 import hashlib
+from dataclasses import astuple, fields
 
 import psycopg
 from pgvector.psycopg import register_vector
 
 from .chunks import Chunk, make_chunks
 from .config import DATABASE_URL, EMBEDDING_MODEL
-from .versions import build
+from .versions import build_all
 
 # 'serbian' is Postgres's built-in stemmer. It covers Bosnian endings well enough:
 # otpremnina, otpremninu and otpremnine all become "otpremnin".
 #
-# There is no vector index on purpose: with about 600 rows Postgres compares them
+# There is no vector index on purpose: with a few thousand rows Postgres compares them
 # all in milliseconds, and the result is exact instead of approximate.
 SCHEMA = """
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -19,12 +20,15 @@ DROP TABLE IF EXISTS provisions;
 CREATE TABLE provisions (
     id         serial PRIMARY KEY,
     ref        text NOT NULL,
+    law        text NOT NULL,
+    law_name   text NOT NULL,
     article    text NOT NULL,
     title      text NOT NULL,
     context    text NOT NULL,
     text       text NOT NULL,
     valid_from date NOT NULL,
     valid_to   date,
+    older      boolean NOT NULL,
     source     text NOT NULL,
     note       text,
     embedding  vector({dim}) NOT NULL,
@@ -54,16 +58,15 @@ def index(conn, chunks: list[Chunk], embed, mark: str = "") -> None:
         register_vector(conn)
         with conn.cursor() as cur:
             cur.executemany(
-                "INSERT INTO provisions (ref, article, title, context, text, valid_from, valid_to, source, note, embedding)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                [(c.ref, c.article, c.title, c.context, c.text, c.valid_from, c.valid_to, c.source, c.note, v)
-                 for c, v in zip(chunks, vectors)])
+                f"INSERT INTO provisions ({', '.join(f.name for f in fields(Chunk))}, embedding)"
+                f" VALUES ({', '.join(['%s'] * (len(fields(Chunk)) + 1))})",
+                [(*astuple(c), v) for c, v in zip(chunks, vectors)])
         conn.execute("DELETE FROM index_state")
         conn.execute("INSERT INTO index_state VALUES (%s)", (mark,))
 
 
 def main():
-    chunks = make_chunks(build())
+    chunks = make_chunks(build_all())
     mark = fingerprint(chunks)
     with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
         if is_current(conn, mark):

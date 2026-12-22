@@ -8,7 +8,8 @@ from zakonrag.llm import LLMError, _parse
 from zakonrag.search import Hit
 
 DAY = date(2026, 12, 22)
-HIT = Hit("21(2)", "21", "Probni rad", "Probni rad", "Najduže šest mjeseci.", date(2016, 4, 14), None, "26/16", None, 0.9)
+HIT = Hit("ZR 21(2)", "ZR", "Zakon o radu FBiH", "21", "Probni rad", "Zakon o radu FBiH. Probni rad",
+          "Najduže šest mjeseci.", date(2016, 4, 14), None, False, "26/16", None, 0.9)
 
 
 class FakeSearch:
@@ -20,6 +21,9 @@ class FakeSearch:
 
     def whole_articles(self, hits, day):
         return hits
+
+    def only(self, laws):
+        return FakeSearch([h for h in self.hits if h.law in laws])
 
 
 def run(reply=None, score=0.9, error=None, hits=None, **kwargs):
@@ -33,7 +37,7 @@ def run(reply=None, score=0.9, error=None, hits=None, **kwargs):
     return answer("Koliko traje probni rad?", DAY, FakeSearch(found), kwargs.get("llm", model), min_score=0.1)
 
 
-def reply(answerable=True, text="Šest mjeseci.", citations=("21(2)",)):
+def reply(answerable=True, text="Šest mjeseci.", citations=("ZR 21(2)",)):
     return {"answerable": answerable, "answer": text, "citations": list(citations)}
 
 
@@ -42,7 +46,7 @@ def test_good_answer_keeps_its_source():
     assert (a.status, a.text, a.citations) == ("answered", "Šest mjeseci.", [HIT])
 
 
-@pytest.mark.parametrize("citations", [["999(1)"], ["21(2)", "999(1)"], []])
+@pytest.mark.parametrize("citations", [["ZR 999(1)"], ["ZR 21(2)", "ZR 999(1)"], ["21(2)"], []])
 def test_an_answer_with_a_bad_citation_is_thrown_away(citations):
     a = run(reply(citations=citations))
     assert (a.status, a.text, a.citations, a.related) == ("rejected", "", [], [HIT])
@@ -76,14 +80,21 @@ def test_other_entities_are_refused_before_the_model(question, refused):
     assert (a.status == "refused") == refused
 
 
+def test_the_state_consumer_law_also_answers_for_other_entities():
+    hit = Hit("ZZP 47(1)", "ZZP", "", "47", "", "", "15 dana.", DAY, None, False, "25/06", None, 0.9)
+    a = answer("Živim u RS. Mogu li vratiti robu?", DAY, FakeSearch([HIT, hit]),
+               lambda s, p: reply(citations=["ZZP 47(1)"]), min_score=0)
+    assert (a.status, a.citations, a.related) == ("answered", [hit], [])
+
+
 def test_markers_in_the_text_become_words():
-    a = run(reply(text="Šest mjeseci [21(2)]. Kazna [171(1) t. 53]."))
-    assert a.text == "Šest mjeseci (član 21. stav 2.). Kazna (član 171. stav 1. tačka 53.)."
+    a = run(reply(text="Šest mjeseci [ZR 21(2)]. Kazna [PIO 171(1) t. b]."))
+    assert a.text == "Šest mjeseci (član 21. stav 2.). Kazna (član 171. stav 1. tačka b.)."
 
 
 def test_prompt_contains_the_law_the_date_and_the_question():
     prompt = build_prompt("Pitanje?", DAY, [HIT])
-    assert "[21(2)]" in prompt and "22.12.2026." in prompt and "<pitanje>Pitanje?</pitanje>" in prompt
+    assert "[ZR 21(2)]" in prompt and "22.12.2026." in prompt and "<pitanje>Pitanje?</pitanje>" in prompt
 
 
 @pytest.mark.parametrize("text", ["not json", "{}", "[]", '{"answerable": true, "answer": "x", "citations": null}'])
@@ -121,9 +132,9 @@ def test_gemini_request_and_reply(monkeypatch):
 
         def json(self):
             return {"candidates": [{"content": {"parts": [
-                {"text": '{"answerable": true, "answer": "Da.", "citations": ["21(2)"]}'}]}}]}
+                {"text": '{"answerable": true, "answer": "Da.", "citations": ["ZR 21(2)"]}'}]}}]}
 
     monkeypatch.setattr(llm_module.httpx, "post", lambda url, **kw: sent.update(url=url, **kw) or Response())
     monkeypatch.setattr(llm_module.config, "LLM_API_KEY", "secret")
-    assert llm_module.ask_gemini("s", "p")["citations"] == ["21(2)"]
+    assert llm_module.ask_gemini("s", "p")["citations"] == ["ZR 21(2)"]
     assert "secret" not in sent["url"] and sent["headers"]["x-goog-api-key"] == "secret"

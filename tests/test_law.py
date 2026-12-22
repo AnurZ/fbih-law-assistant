@@ -5,7 +5,7 @@ import pytest
 
 from zakonrag.versions import build, law_on
 
-VERSIONS = build()
+VERSIONS = build("ZR")
 TODAY = date(2026, 12, 22)
 
 
