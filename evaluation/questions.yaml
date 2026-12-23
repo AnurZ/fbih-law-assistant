@@ -429,7 +429,7 @@
 
 - question: "Radim na visini bez opreme. Smijem li odbiti posao dok je opasno?"
   date: 2026-12-22
-  articles: ["ZNR 53(1)"]
+  articles: ["ZNR 53(1)", "ZR 55(3)"]
   answer: "Da, ako smatraš da ti prijeti neposredna opasnost po život i zdravlje; odmah obavijesti nadređenog."
   split: dev
 

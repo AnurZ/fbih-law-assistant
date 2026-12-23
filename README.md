@@ -41,7 +41,7 @@ The date picker starts on 14 April 2016, when the Labour Law came into force.
 | Keyword | 16% | 30% |
 | Hybrid (keyword + vector) | 28% | 68% |
 | Vector | 62% | 92% |
-| **Vector + re-ranking** (used) | **70%** | **93%** |
+| **Vector + re-ranking** (used) | **71%** | **93%** |
 
 The language model sees a right paragraph for 92 of the 96.
 
@@ -60,15 +60,16 @@ Full report: [evaluation/results.md](evaluation/results.md). What I learned from
 The questions were written after reading the laws, and the methods were compared on the
 same questions, so expect lower numbers with real users.
 
-Full answers with Gemini Flash-Lite, measured on 70 questions when the app only had the Labour Law:
+Full answers with Gemini Flash-Lite, all 116 questions:
 
 | Check | Result |
 |---|---|
-| Real questions answered with a right citation | **53 of 57** |
-| Off-topic questions refused | **13 of 13** |
+| Real questions answered with a right citation | **83 of 96** |
+| Real questions wrongly refused | 12 of 96 |
+| Off-topic questions refused | **20 of 20** |
 
-The four misses were refusals, not wrong answers. [evaluation/answer-results.md](evaluation/answer-results.md)
-explains each one, and two answers that were right but weak.
+The app would rather refuse than guess. [evaluation/answer-results.md](evaluation/answer-results.md)
+lists every wrong refusal with its cause, and the answers that were right but weak.
 
 ## How it works
 

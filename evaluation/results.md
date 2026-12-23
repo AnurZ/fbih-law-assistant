@@ -5,10 +5,10 @@ With 96 questions, one question is about 1%, so small differences mean little.
 
 | Method | Right provision first | In top 3 | In top 6 | MRR | Time per question |
 |---|---|---|---|---|---|
-| keyword | 16% | 26% | 30% | 0.22 | 3 ms |
-| vector | 62% | 80% | 92% | 0.73 | 224 ms |
-| hybrid | 28% | 48% | 68% | 0.43 | 237 ms |
-| rerank | 70% | 90% | 93% | 0.79 | 8005 ms |
+| keyword | 16% | 26% | 30% | 0.22 | 1 ms |
+| vector | 62% | 80% | 92% | 0.73 | 239 ms |
+| hybrid | 28% | 48% | 68% | 0.43 | 256 ms |
+| rerank | 71% | 90% | 93% | 0.80 | 7734 ms |
 
 The language model gets the whole articles of the first 6 results, not only the stav that was found. That way it sees a right provision for 92 of 96 questions.
 
@@ -17,7 +17,7 @@ The language model gets the whole articles of the first 6 results, not only the 
 | Law | Questions | Right provision first | In top 6 |
 |---|---|---|---|
 | Zakon o radu FBiH | 57 | 45 | 55 |
-| Zakon o zaštiti na radu FBiH | 5 | 3 | 5 |
+| Zakon o zaštiti na radu FBiH | 5 | 4 | 5 |
 | Zakon o štrajku FBiH | 3 | 2 | 3 |
 | Zakon o mirnom rješavanju radnih sporova FBiH | 2 | 1 | 1 |
 | Zakon o reprezentativnosti sindikata i udruženja poslodavaca FBiH | 1 | 1 | 1 |
@@ -44,7 +44,6 @@ On the test half it stops 60% of off-topic questions before the language model a
 - Može li petnaestogodišnjak raditi preko ljeta? (2026-12-22): expected ZR 20(2), ZR 20(1), first result ZR 57(1), right one at 3
 - Imam 27 godina i još studiram. Mogu li potpisati studentski ugovor o povremenim poslovima? (2026-12-22): expected ZR 166a(5), first result ZR 166a(2), right one at 2
 - Moram li prvo pisati firmi prije nego što je tužim za neisplaćenu platu? (2026-12-22): expected ZR 114(3), first result ZR 80(1), right one not in the first 10
-- Radim na visini bez opreme. Smijem li odbiti posao dok je opasno? (2026-12-22): expected ZNR 53(1), first result ZR 55(3), right one at 2
 - Moram li ja platiti obuku iz zaštite na radu? (2026-12-22): expected ZNR 47(3), first result ZNR 34(6), right one at 2
 - Koliko dana ranije sindikat mora najaviti štrajk? (2026-12-22): expected ZS 4(1), first result ZS 4(2), right one at 3
 - U svađi sam s firmom oko prava iz ugovora. Mogu li to riješiti mirenjem, bez suda, i kome se javljam? (2026-12-22): expected MRS 11(1), MRS 11(2), first result MRS 6(2), right one not in the first 10
