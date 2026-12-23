@@ -2,14 +2,17 @@
 
 Ask a question about work, pensions, family or consumer rights in the Federation of Bosnia
 and Herzegovina, in everyday Bosnian. The answer cites the exact article of
-today's law, or **of the law on an earlier date you choose**, and shows its text. If the laws don't cover the question, the app
-says so.
+today's law, or **of the law on an earlier date you choose**, and shows its text. If the laws
+don't cover the question, the app says so.
+
+[![Watch the demo video](docs/demo.jpg)](docs/demo.mp4)
+
+[Watch the demo](docs/demo.mp4) (82 seconds, English captions, no sound). The answers are real ones from
+Gemini, replayed with the waiting time shortened.
 
 ![The start page with four topics](docs/screenshot.png)
 
 ![An answer, with the parts of the law it used marked in yellow](docs/screenshot-answer.png)
-
-*The page with a sample answer; the search result and the law text are real.*
 
 *Not legal advice.*
 
