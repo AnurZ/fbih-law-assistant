@@ -1,22 +1,22 @@
 # Search results
 
-96 answerable questions, 20 that must be refused.
-With 96 questions, one question is about 1%, so small differences mean little.
+97 answerable questions, 19 that must be refused.
+With 97 questions, one question is about 1%, so small differences mean little.
 
 | Method | Right provision first | In top 3 | In top 6 | MRR | Time per question |
 |---|---|---|---|---|---|
-| keyword | 16% | 26% | 30% | 0.22 | 1 ms |
-| vector | 62% | 80% | 92% | 0.73 | 239 ms |
-| hybrid | 28% | 48% | 68% | 0.43 | 256 ms |
-| rerank | 71% | 90% | 93% | 0.80 | 7734 ms |
+| keyword | 16% | 27% | 31% | 0.23 | 1 ms |
+| vector | 62% | 80% | 92% | 0.72 | 194 ms |
+| hybrid | 29% | 48% | 68% | 0.44 | 187 ms |
+| rerank | 71% | 90% | 93% | 0.80 | 7316 ms |
 
-The language model gets the whole articles of the first 6 results, not only the stav that was found. That way it sees a right provision for 92 of 96 questions.
+The language model gets the whole articles of the first 6 results, not only the stav that was found. That way it sees a right provision for 93 of 97 questions.
 
 ## The best method, law by law
 
 | Law | Questions | Right provision first | In top 6 |
 |---|---|---|---|
-| Zakon o radu FBiH | 57 | 45 | 55 |
+| Zakon o radu FBiH | 58 | 46 | 56 |
 | Zakon o zaštiti na radu FBiH | 5 | 4 | 5 |
 | Zakon o štrajku FBiH | 3 | 2 | 3 |
 | Zakon o mirnom rješavanju radnih sporova FBiH | 2 | 1 | 1 |
@@ -27,8 +27,8 @@ The language model gets the whole articles of the first 6 results, not only the 
 
 ## Refusing by score
 
-Threshold in use: 0.0042 (suggested by the dev half: 0.0011).
-On the test half it stops 60% of off-topic questions before the language model and wrongly stops 6% of real ones. The model has to catch the rest.
+Threshold in use: 0.0011 (suggested by the dev half: 0.0011).
+On the test half it stops 20% of off-topic questions before the language model and wrongly stops 2% of real ones. The model has to catch the rest.
 
 ## Where the best method was not first
 

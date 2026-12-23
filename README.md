@@ -37,20 +37,20 @@ choose a date back to 14 April 2016, when the Labour Law came into force.
 
 ## Results
 
-96 questions in everyday language, search only:
+97 questions in everyday language, search only:
 
 | Method | Right paragraph first | In top 6 |
 |---|---|---|
-| Keyword | 16% | 30% |
-| Hybrid (keyword + vector) | 28% | 68% |
+| Keyword | 16% | 31% |
+| Hybrid (keyword + vector) | 29% | 68% |
 | Vector | 62% | 92% |
 | **Vector + re-ranking** (used) | **71%** | **93%** |
 
-The language model sees a right paragraph for 92 of the 96.
+The language model sees a right paragraph for 93 of the 97.
 
 Full report: [evaluation/results.md](evaluation/results.md). What I learned from it:
 
-- **Going from one law to eight didn't hurt the first one.** For the 57 labour law questions,
+- **Going from one law to eight didn't hurt the first one.** For the 57 questions I had then,
   the right paragraph is still first 45 times.
 - **The consumer law is the weakest.** Its articles have no titles and one topic is spread over
   many short paragraphs, so the right one is first for only 3 of 8 questions.
@@ -63,17 +63,17 @@ Full report: [evaluation/results.md](evaluation/results.md). What I learned from
 The questions were written after reading the laws, and the methods were compared on the
 same questions, so expect lower numbers with real users.
 
-Full answers with Gemini Flash-Lite, all 116 questions, measured before the refusal threshold was
-lowered and the prompt was improved:
+Full answers with Gemini Flash-Lite, all 116 questions:
 
 | Check | Result |
 |---|---|
-| Real questions answered with a right citation | **83 of 96** |
-| Real questions wrongly refused | 12 of 96 |
-| Off-topic questions refused | **20 of 20** |
+| Real questions answered with a right citation | **89 of 97** |
+| Real questions wrongly refused | 7 of 97 |
+| Off-topic questions refused | **19 of 19** |
 
 The app would rather refuse than guess. [evaluation/answer-results.md](evaluation/answer-results.md)
-lists every wrong refusal with its cause, and the answers that were right but weak.
+lists every wrong refusal with its cause, and what changed since the first run (83 of 97). I improved
+the prompt after reading those first answers, so the numbers are a bit optimistic.
 
 ## How it works
 

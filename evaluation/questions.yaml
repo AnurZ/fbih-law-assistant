@@ -319,8 +319,8 @@
 
 - question: "Koliko dana godišnje student može raditi po ugovoru o povremenim poslovima?"
   date: 2023-05-01
-  articles: []
-  answer: null
+  articles: ["ZR 166(1)"]
+  answer: "Najviše 60 dana, po pravilu koje je važilo za sve. Posebno pravilo za studente je došlo 2024."
   split: dev
 
 - question: "Sa 65 godina, koliko staža moram imati da mi ugovor o radu prestane?"
