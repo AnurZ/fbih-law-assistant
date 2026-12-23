@@ -7,6 +7,7 @@ from pathlib import Path
 import psycopg
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .answer import answer
@@ -15,7 +16,8 @@ from .llm import get_llm
 from .search import Search
 from .versions import build_all, laws
 
-PAGE = Path(__file__).parent / "page.html"
+HERE = Path(__file__).parent
+PAGE = HERE / "page.html"
 
 
 @asynccontextmanager
@@ -29,6 +31,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="fbih-law-assistant", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=HERE / "static"))     # the font
 
 
 class Question(BaseModel):

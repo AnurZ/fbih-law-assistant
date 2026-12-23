@@ -1,11 +1,13 @@
 # fbih-law-assistant
 
 Ask a question about work, pensions, family or consumer rights in the Federation of Bosnia
-and Herzegovina, in everyday Bosnian. The answer cites the exact article, **as the law stood
-on the date you choose**, and shows its text. If the laws don't cover the question, the app
+and Herzegovina, in everyday Bosnian. The answer cites the exact article of
+today's law, or **of the law on an earlier date you choose**, and shows its text. If the laws don't cover the question, the app
 says so.
 
-![The app answering a question about 2020](docs/screenshot.png)
+![The start page with four topics](docs/screenshot.png)
+
+![An answer, with the parts of the law it used marked in yellow](docs/screenshot-answer.png)
 
 *The page with a sample answer; the search result and the law text are real.*
 
@@ -30,7 +32,8 @@ unpaid wages. Since June 2022 you don't have to. The app answers for both.
 | Porodični zakon FBiH (family) | 2005 | official combined text, up to 32/19 |
 | Zakon o zaštiti potrošača BiH (consumers) | 2006 | 88/15 |
 
-The date picker starts on 14 April 2016, when the Labour Law came into force.
+The app uses today's law. For something that happened earlier, you can open "Desilo se ranije?" and
+choose a date back to 14 April 2016, when the Labour Law came into force.
 
 ## Results
 
@@ -60,7 +63,8 @@ Full report: [evaluation/results.md](evaluation/results.md). What I learned from
 The questions were written after reading the laws, and the methods were compared on the
 same questions, so expect lower numbers with real users.
 
-Full answers with Gemini Flash-Lite, all 116 questions:
+Full answers with Gemini Flash-Lite, all 116 questions, measured before the refusal threshold was
+lowered and the prompt was improved:
 
 | Check | Result |
 |---|---|

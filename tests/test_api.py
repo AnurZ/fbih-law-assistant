@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -35,3 +37,11 @@ def test_page_and_health(client):
     assert "Pitaj zakone FBiH" in client.get("/").text
     assert client.get("/health").json()["provisions"] > 2900
     assert len(client.get("/api/laws").json()) == 8
+
+
+def test_page_has_a_picture_and_a_font_for_everything_it_names(client):
+    page = client.get("/").text
+    for law in client.get("/api/laws").json():
+        assert f'id="pic-{law["topic"]}"' in page
+    for file in re.findall(r"url\((/static/[^)]+)\)", page):
+        assert client.get(file).status_code == 200

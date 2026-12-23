@@ -10,7 +10,7 @@ something to try. Commands run from the project folder.
         -> answer.py    too low a score? refuse
         -> llm.py       the model reads the articles of the 6 best results, replies in JSON
         -> answer.py    did it cite only what it was given? if not, show only the law
-        -> page.html    the answer, with the text of the law under it
+        -> page.html    the answer, next to the law with the used parts marked
 
 This is RAG, retrieval-augmented generation: find the right text first, then let a
 language model answer from that text instead of from memory.
