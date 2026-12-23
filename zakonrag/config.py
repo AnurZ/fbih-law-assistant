@@ -27,4 +27,4 @@ RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
 
 CANDIDATES = 10         # how many provisions the re-ranker reads
 CONTEXT_SIZE = 6        # how many of the best provisions we keep; the model reads their whole articles
-MIN_SCORE = 0.0042      # below this re-ranker score we refuse; suggested by evaluate.py
+MIN_SCORE = 0.0011      # below this re-ranker score we refuse; suggested by evaluate.py
