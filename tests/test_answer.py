@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from zakonrag import llm as llm_module
-from zakonrag.answer import answer, build_prompt
+from zakonrag.answer import answer, build_prompt, without_needless_yes
 from zakonrag.llm import LLMError, _parse
 from zakonrag.search import Hit
 
@@ -138,3 +138,11 @@ def test_gemini_request_and_reply(monkeypatch):
     monkeypatch.setattr(llm_module.config, "LLM_API_KEY", "secret")
     assert llm_module.ask_gemini("s", "p")["citations"] == ["ZR 21(2)"]
     assert "secret" not in sent["url"] and sent["headers"]["x-goog-api-key"] == "secret"
+
+
+@pytest.mark.parametrize("question, text, expected", [
+    ("Koliko dana ranije moram javiti?", "Da, morate javiti ranije.", "Morate javiti ranije."),
+    ("Moram li javiti?", "Da, morate.", "Da, morate."),
+    ("Koliko godina treba?", "Da biste mogli, treba 25.", "Da biste mogli, treba 25.")])
+def test_yes_is_only_kept_for_yes_no_questions(question, text, expected):
+    assert without_needless_yes(question, text) == expected

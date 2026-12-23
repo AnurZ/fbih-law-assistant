@@ -205,6 +205,8 @@ for (const [topic, [name, about, questions]] of Object.entries(TOPICS)) {
 function view(start) {
   $("title").hidden = $("start").hidden = !start;
   $("result").hidden = start;
+  for (const topic of $("topics").children) topic.setAttribute("aria-expanded", "false");
+  $("examples").replaceChildren();
 }
 $("home").onclick = () => { view(true); $("question").value = ""; $("question").focus(); scrollTo(0, 0); };
 

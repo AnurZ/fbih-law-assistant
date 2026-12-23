@@ -61,6 +61,14 @@ def readable(text: str) -> str:
     return re.sub(r"\[(?:[A-Z]+ )?(\d+[a-z]?)(?:\((\d+)\))?(?: t\. (\w+))?\]", words, text)
 
 
+def without_needless_yes(question: str, text: str) -> str:
+    """The model sometimes starts with "Da," when nobody asked a yes/no question ("Koliko dana...?").
+    In Bosnian a yes/no question has the word "li"."""
+    if re.search(r"\bli\b", question, re.I) or not text.startswith("Da, "):
+        return text
+    return text[4].upper() + text[5:]
+
+
 def search_for(question: str, search):
     """Only the state laws apply in Republika Srpska and Brčko."""
     if OTHER_PLACE.search(question):
@@ -88,6 +96,6 @@ def answer(question: str, day: date, search, llm, min_score: float = MIN_SCORE) 
         return Answer("refused", refusal, related=hits)
     if not cited or not cited <= known:
         return Answer("rejected", "", related=hits, problem="the model cited a provision it was not given")
-    return Answer("answered", readable(reply["answer"].strip()),
+    return Answer("answered", without_needless_yes(question, readable(reply["answer"].strip())),
                   citations=[h for h in provisions if h.ref in cited],
                   related=[h for h in hits if h.ref not in cited])
